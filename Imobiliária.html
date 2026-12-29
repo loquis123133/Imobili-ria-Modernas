@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imobiliária Moderna | Aluguel e Compra de Apartamentos</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            500: '#D4AF37',
+                            600: '#AA8C2C',
+                        },
+                        navy: {
+                            800: '#0F172A',
+                            900: '#0B0F19',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-gold-500 selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3"></div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-slate-800 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-500 to-amber-600 flex items-center justify-center text-white font-bold text-xl shadow-md group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-bold tracking-tight text-white block leading-tight">Imobiliária</span>
+                    <span class="text-xs tracking-widest text-gold-500 font-semibold uppercase">Moderna</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-sm">
+                <a href="#catalogo" onclick="filterCatalog('all')" class="text-slate-300 hover:text-gold-500 transition-colors">Início</a>
+                <a href="#catalogo" onclick="filterCatalog('comprar')" class="text-slate-300 hover:text-gold-500 transition-colors">Comprar</a>
+                <a href="#catalogo" onclick="filterCatalog('alugar')" class="text-slate-300 hover:text-gold-500 transition-colors">Alugar</a>
+                <a href="#sobre" class="text-slate-300 hover:text-gold-500 transition-colors">Sobre</a>
+                <a href="#contato" class="text-slate-300 hover:text-gold-500 transition-colors">Contato</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="hidden md:flex items-center gap-4">
+                <button onclick="openRegisterModal()" class="bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-600 hover:to-amber-700 text-white px-5 py-2.5 rounded-xl font-medium text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-plus-circle"></i> Cadastrar Imóvel (R$ 15)
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-slate-300 hover:text-white text-2xl p-2 focus:outline-none">
+                <i class="fa-solid fa-bars" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-t border-slate-800 px-4 pt-4 pb-6 space-y-3">
+            <a href="#catalogo" onclick="filterCatalog('all'); toggleMobileMenu();" class="block text-slate-300 hover:text-gold-500 py-2 font-medium">Início</a>
+            <a href="#catalogo" onclick="filterCatalog('comprar'); toggleMobileMenu();" class="block text-slate-300 hover:text-gold-500 py-2 font-medium">Comprar</a>
+            <a href="#catalogo" onclick="filterCatalog('alugar'); toggleMobileMenu();" class="block text-slate-300 hover:text-gold-500 py-2 font-medium">Alugar</a>
+            <a href="#sobre" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-gold-500 py-2 font-medium">Sobre</a>
+            <a href="#contato" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-gold-500 py-2 font-medium">Contato</a>
+            <button onclick="openRegisterModal(); toggleMobileMenu();" class="w-full mt-2 bg-gradient-to-r from-gold-500 to-amber-600 text-white py-3 rounded-xl font-medium text-sm shadow-md flex items-center justify-center gap-2">
+                <i class="fa-solid fa-plus-circle"></i> Cadastrar Imóvel (R$ 15)
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section with Search -->
+    <section class="relative bg-navy-900 text-white py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <!-- Background Overlay Image -->
+        <div class="absolute inset-0 opacity-25 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&q=80&w=1920');"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-navy-900 via-navy-900/90 to-transparent"></div>
+
+        <div class="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <span class="inline-flex items-center gap-2 bg-gold-500/10 border border-gold-500/30 text-gold-500 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
+                    <i class="fa-solid fa-gem"></i> O Novo Padrão em Imóveis de Alto Padrão
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+                    Encontre o apartamento <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-500 to-amber-300">perfeito</span> para o seu estilo.
+                </h1>
+                <p class="text-lg text-slate-300 max-w-2xl font-light">
+                    Explore nossa curadoria exclusiva de apartamentos para compra e aluguel nas melhores localizações. Transparência, elegância e facilidade em cada detalhe.
+                </p>
+                
+                <!-- Quick Search Bar -->
+                <div class="bg-white/10 backdrop-blur-md p-3 sm:p-4 rounded-2xl border border-white/20 shadow-2xl mt-8 max-w-3xl">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-300 mb-1">Finalidade</label>
+                            <select id="search-intent" class="w-full bg-slate-800 text-white rounded-xl px-3 py-2.5 text-sm border border-slate-700 focus:outline-none focus:border-gold-500">
+                                <option value="all">Todos os Imóveis</option>
+                                <option value="comprar">Comprar</option>
+                                <option value="alugar">Alugar</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-300 mb-1">Localização</label>
+                            <select id="search-location" class="w-full bg-slate-800 text-white rounded-xl px-3 py-2.5 text-sm border border-slate-700 focus:outline-none focus:border-gold-500">
+                                <option value="">Todas as Cidades/Bairros</option>
+                                <option value="São Paulo">São Paulo (SP)</option>
+                                <option value="Rio de Janeiro">Rio de Janeiro (RJ)</option>
+                                <option value="Curitiba">Curitiba (PR)</option>
+                                <option value="Florianópolis">Florianópolis (SC)</option>
+                                <option value="Itapema">Itapema (SC)</option>
+                                <option value="Belo Horizonte">Belo Horizonte (MG)</option>
+                                <option value="Salvador">Salvador (BA)</option>
+                                <option value="Goiânia">Goiânia (GO)</option>
+                                <option value="Porto Alegre">Porto Alegre (RS)</option>
+                                <option value="Recife">Recife (PE)</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="handleSearch()" class="w-full bg-gold-500 hover:bg-gold-600 text-navy-900 font-semibold py-2.5 px-4 rounded-xl text-sm transition-colors shadow-md flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-magnifying-glass"></i> Buscar Agora
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Stats Box -->
+            <div class="lg:col-span-5 hidden lg:grid grid-cols-2 gap-4">
+                <div class="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-2xl text-center shadow-xl">
+                    <div class="text-3xl font-bold text-gold-500 mb-1">+500</div>
+                    <div class="text-sm text-slate-300">Imóveis Disponíveis</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-2xl text-center shadow-xl">
+                    <div class="text-3xl font-bold text-gold-500 mb-1">98%</div>
+                    <div class="text-sm text-slate-300">Clientes Satisfeitos</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-2xl text-center shadow-xl">
+                    <div class="text-3xl font-bold text-gold-500 mb-1">R$ 15</div>
+                    <div class="text-sm text-slate-300">Taxa de Anúncio Inicial</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-2xl text-center shadow-xl">
+                    <div class="text-3xl font-bold text-gold-500 mb-1">24/7</div>
+                    <div class="text-sm text-slate-300">Suporte Especializado</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Catalog Section -->
+    <section id="catalogo" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+                <span class="text-gold-600 font-semibold text-sm uppercase tracking-wider">Portfólio Selecionado</span>
+                <h2 class="text-3xl font-bold text-navy-900 mt-1">Nossos Apartamentos</h2>
+            </div>
+            
+            <div class="flex flex-wrap items-center gap-3">
+                <!-- Sort Select Dropdown -->
+                <div class="flex items-center gap-2 bg-white border border-slate-200 px-3 py-1.5 rounded-xl shadow-sm">
+                    <i class="fa-solid fa-arrow-down-up-wide text-gold-600 text-xs"></i>
+                    <label for="sort-order" class="text-xs font-semibold text-slate-500 uppercase hidden sm:inline">Ordenar por:</label>
+                    <select id="sort-order" onchange="applySortAndFilter()" class="bg-transparent text-xs font-semibold text-navy-900 focus:outline-none cursor-pointer">
+                        <option value="default">Relevância / Padrão</option>
+                        <option value="rating-desc">Melhor Avaliados (5 a 1 ★)</option>
+                        <option value="rating-asc">Avaliação (Menor ao Maior)</option>
+                        <option value="price-asc">Preço: Menor ao Maior</option>
+                        <option value="price-desc">Preço: Maior ao Menor</option>
+                        <option value="name-asc">Título: A a Z</option>
+                        <option value="name-desc">Título: Z a A</option>
+                    </select>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="flex items-center gap-2 bg-slate-200/70 p-1.5 rounded-xl self-start md:self-auto">
+                    <button onclick="filterCatalog('all')" id="tab-all" class="px-4 py-2 rounded-lg text-sm font-medium transition-all bg-white text-navy-900 shadow-sm">Todos</button>
+                    <button onclick="filterCatalog('comprar')" id="tab-comprar" class="px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-navy-900">Comprar</button>
+                    <button onclick="filterCatalog('alugar')" id="tab-alugar" class="px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-navy-900">Alugar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Apartments Grid -->
+        <div id="apartments-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Dynamic Injection via JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-20">
+            <div class="w-16 h-16 bg-slate-200 text-slate-400 rounded-full flex items-center justify-center mx-auto text-2xl mb-4">
+                <i class="fa-solid fa-house-slash"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-700">Nenhum apartamento encontrado</h3>
+            <p class="text-sm text-slate-500 mt-1">Tente alterar os filtros ou cadastre um novo imóvel.</p>
+        </div>
+    </section>
+
+    <!-- Call to Action Banner (Register Property) -->
+    <section class="bg-navy-900 text-white py-16 px-4 sm:px-6 lg:px-8 my-12 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:16px_16px] opacity-10"></div>
+        <div class="max-w-5xl mx-auto relative z-10 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+            <div>
+                <span class="text-gold-500 font-semibold text-xs uppercase tracking-widest bg-gold-500/10 px-3 py-1 rounded-full border border-gold-500/20">Anuncie Conosco</span>
+                <h2 class="text-3xl font-bold mt-3">Quer vender ou alugar seu apartamento?</h2>
+                <p class="text-slate-300 mt-2 max-w-xl text-sm font-light">
+                    Publique seu imóvel em nossa plataforma de alto padrão com visibilidade garantida. Inscrição rápida a partir de apenas <strong class="text-gold-500 font-semibold">R$ 15</strong>.
+                </p>
+            </div>
+            <button onclick="openRegisterModal()" class="whitespace-nowrap bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-600 hover:to-amber-700 text-white font-semibold px-8 py-4 rounded-xl shadow-xl hover:shadow-2xl transition-all flex items-center gap-3">
+                <i class="fa-solid fa-rocket"></i> Cadastrar Imóvel Agora
+            </button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <span class="text-gold-600 font-semibold text-sm uppercase tracking-wider">Sobre a Imobiliária Moderna</span>
+                <h2 class="text-3xl font-bold text-navy-900">Excelência e inovação no mercado imobiliário</h2>
+                <p class="text-slate-600 leading-relaxed font-light">
+                    Fundada com a missão de simplificar a busca e a negociação de imóveis residenciais, a Imobiliária Moderna combina tecnologia de ponta com um atendimento humano e especializado. Seja para encontrar o lar dos seus sonhos ou investir com segurança, estamos ao seu lado em cada etapa.
+                </p>
+                <div class="grid grid-cols-2 gap-6 pt-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-gold-500/10 text-gold-600 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-navy-900 text-sm">Segurança Jurídica</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Contratos revisados por especialistas.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-gold-500/10 text-gold-600 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-navy-900 text-sm">Agilidade Digital</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Processos 100% online e desburocratizados.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800" alt="Apartment interior" class="rounded-2xl shadow-2xl object-cover w-full h-[400px]">
+                <div class="absolute -bottom-6 -left-6 bg-navy-900 text-white p-6 rounded-2xl shadow-xl hidden sm:block border border-slate-800">
+                    <div class="text-2xl font-bold text-gold-500">+10 Anos</div>
+                    <div class="text-xs text-slate-300">Transformando o mercado imobiliário</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contato" class="bg-navy-900 text-slate-400 py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gold-500 flex items-center justify-center text-white font-bold text-lg">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <span class="text-lg font-bold text-white">Imobiliária Moderna</span>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Sua melhor escolha para compra, aluguel e cadastro de apartamentos de alto padrão em todo o Brasil.
+                </p>
+                <div class="flex items-center gap-3 text-slate-300 text-lg">
+                    <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-gold-500 hover:text-navy-900 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-gold-500 hover:text-navy-900 transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-gold-500 hover:text-navy-900 transition-colors"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Navegação</h4>
+                <ul class="space-y-2.5 text-sm">
+                    <li><a href="#catalogo" class="hover:text-gold-500 transition-colors">Comprar Apartamentos</a></li>
+                    <li><a href="#catalogo" class="hover:text-gold-500 transition-colors">Alugar Apartamentos</a></li>
+                    <li><a href="#" onclick="openRegisterModal()" class="hover:text-gold-500 transition-colors">Cadastrar Imóvel</a></li>
+                    <li><a href="#sobre" class="hover:text-gold-500 transition-colors">Sobre a Empresa</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Contato</h4>
+                <ul class="space-y-2.5 text-sm">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-gold-500"></i> (11) 99999-9999</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-gold-500"></i> contato@imobiliariamoderna.com</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-gold-500"></i> Av. Paulista, 1000 - São Paulo/SP</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Newsletter</h4>
+                <p class="text-xs text-slate-400 mb-3">Receba novos lançamentos e oportunidades exclusivas em seu e-mail.</p>
+                <form onsubmit="handleNewsletter(event)" class="space-y-2">
+                    <input type="email" required placeholder="Seu melhor e-mail" class="w-full bg-slate-800 border border-slate-700 text-white px-3 py-2 rounded-xl text-sm focus:outline-none focus:border-gold-500">
+                    <button type="submit" class="w-full bg-gold-500 hover:bg-gold-600 text-navy-900 font-semibold py-2 rounded-xl text-sm transition-colors">Inscrever-se</button>
+                </form>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-slate-800 text-center text-xs text-slate-500">
+            &copy; 2026 Imobiliária Moderna. Todos os direitos reservados. Desenvolvido com excelência e sofisticação.
+        </div>
+    </footer>
+
+    <!-- Modal: Detalhes do Apartamento -->
+    <div id="detail-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div id="detail-modal-content" class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative transform transition-all scale-95 opacity-0">
+            <!-- Dynamic Content injected via JS -->
+        </div>
+    </div>
+
+    <!-- Modal: Cadastrar Imóvel (Taxa a partir de R$ 15) -->
+    <div id="register-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+            <button onclick="closeRegisterModal()" class="absolute top-6 right-6 w-10 h-10 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="mb-6">
+                <span class="text-gold-600 font-semibold text-xs uppercase tracking-wider">Anúncio de Imóvel</span>
+                <h3 class="text-2xl font-bold text-navy-900 mt-1">Cadastre seu Apartamento</h3>
+                <p class="text-xs text-slate-500 mt-1">Preencha as informações do imóvel e escolha o plano de publicação a partir de R$ 15.</p>
+            </div>
+
+            <form id="property-form" onsubmit="handleRegisterProperty(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Título do Anúncio *</label>
+                        <input type="text" id="prop-title" required placeholder="Ex: Loft Luxuoso na Vila Madalena" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Finalidade *</label>
+                        <select id="prop-intent" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
+                            <option value="comprar">Venda (Comprar)</option>
+                            <option value="alugar">Aluguel</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Preço (R$) *</label>
+                        <input type="number" id="prop-price" required placeholder="Ex: 850000 ou 3500" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Localização (Bairro / Cidade) *</label>
+                        <input type="text" id="prop-location" required placeholder="Ex: Pinheiros, São Paulo" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Quartos *</label>
+                        <input type="number" id="prop-rooms" required min="1" max="10" placeholder="Ex: 2" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Banheiros *</label>
+                        <input type="number" id="prop-baths" required min="1" max="10" placeholder="Ex: 2" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Tamanho (m²) *</label>
+                        <input type="number" id="prop-area" required min="10" placeholder="Ex: 75" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">URL da Foto de Capa (Unsplash ou Web) *</label>
+                    <input type="url" id="prop-image" required placeholder="https://images.unsplash.com/..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
+                    <p class="text-[11px] text-slate-400 mt-1">Dica: Cole um link de imagem do Unsplash para garantir alta qualidade.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Descrição Completa *</label>
+                    <textarea id="prop-desc" required rows="3" placeholder="Descreva os diferenciais, acabamentos e comodidades do apartamento..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500"></textarea>
+                </div>
+
+                <!-- Plano de Inscrição -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-700 mb-2">Plano de Publicação / Inscrição *</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <label class="border border-slate-200 rounded-xl p-3 flex flex-col justify-between cursor-pointer hover:border-gold-500 transition-all bg-slate-50/55 has-[:checked]:border-gold-500 has-[:checked]:bg-gold-500/5">
+                            <div>
+                                <input type="radio" name="plan" value="15" checked class="accent-gold-500 mb-1">
+                                <span class="font-bold text-navy-900 block text-sm">Básico</span>
+                                <span class="text-xs text-slate-500">7 dias no catálogo</span>
+                            </div>
+                            <span class="text-gold-600 font-bold text-base mt-2">R$ 15,00</span>
+                        </label>
+                        <label class="border border-slate-200 rounded-xl p-3 flex flex-col justify-between cursor-pointer hover:border-gold-500 transition-all bg-slate-50/55 has-[:checked]:border-gold-500 has-[:checked]:bg-gold-500/5">
+                            <div>
+                                <input type="radio" name="plan" value="35" class="accent-gold-500 mb-1">
+                                <span class="font-bold text-navy-900 block text-sm">Destaque</span>
+                                <span class="text-xs text-slate-500">30 dias + Topo</span>
+                            </div>
+                            <span class="text-gold-600 font-bold text-base mt-2">R$ 35,00</span>
+                        </label>
+                        <label class="border border-slate-200 rounded-xl p-3 flex flex-col justify-between cursor-pointer hover:border-gold-500 transition-all bg-slate-50/55 has-[:checked]:border-gold-500 has-[:checked]:bg-gold-500/5">
+                            <div>
+                                <input type="radio" name="plan" value="75" class="accent-gold-500 mb-1">
+                                <span class="font-bold text-navy-900 block text-sm">Premium VIP</span>
+                                <span class="text-xs text-slate-500">60 dias + Redes Sociais</span>
+                            </div>
+                            <span class="text-gold-600 font-bold text-base mt-2">R$ 75,00</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="pt-3">
+                    <button type="submit" class="w-full bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-600 hover:to-amber-700 text-white font-semibold py-3 px-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-qrcode"></i> Avançar para Pagamento Pix
+                    </button>
+                    <p class="text-[11px] text-center text-slate-400 mt-2">Ambiente seguro com criptografia SSL e aprovação instantânea.</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Pagamento via Pix -->
+    <div id="pix-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl text-center">
+            <button onclick="closePixModal()" class="absolute top-4 right-4 w-9 h-9 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="w-14 h-14 bg-emerald-500/10 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-brands fa-pix"></i>
+            </div>
+
+            <span class="text-gold-600 font-semibold text-xs uppercase tracking-wider">Pagamento via Pix</span>
+            <h3 class="text-2xl font-bold text-navy-900 mt-1">Finalize sua Publicação</h3>
+            <p class="text-xs text-slate-500 mt-1">Realize o pagamento da taxa de <strong id="pix-amount-display" class="text-slate-800">R$ 15,00</strong> para publicar seu imóvel no catálogo.</p>
+
+            <!-- QR Code Box -->
+            <div class="my-6 p-4 bg-slate-50 rounded-2xl border border-slate-200 inline-block">
+                <img id="pix-qrcode" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=44542760804" alt="QR Code Pix" class="w-48 h-48 mx-auto rounded-lg shadow-sm border border-slate-100">
+                <div class="mt-2 flex items-center justify-center gap-1.5 text-[11px] text-slate-500 font-medium">
+                    <i class="fa-solid fa-qrcode text-emerald-600"></i> Escaneie com o app do seu banco
+                </div>
+            </div>
+
+            <!-- Chave Pix / Copia e Cola -->
+            <div class="space-y-2 text-left">
+                <label class="block text-xs font-semibold uppercase text-slate-700">Chave Pix (CPF / Telefone)</label>
+                <div class="flex items-center gap-2 bg-slate-100 border border-slate-200 p-2.5 rounded-xl">
+                    <input type="text" readonly id="pix-key-input" value="445 427 608 04" class="bg-transparent text-navy-900 font-mono font-bold text-sm flex-1 focus:outline-none">
+                    <button onclick="copyPixKey()" id="btn-copy-pix" class="bg-navy-900 hover:bg-slate-800 text-white text-xs font-semibold px-3 py-2 rounded-lg transition-all flex items-center gap-1.5 shrink-0">
+                        <i class="fa-regular fa-copy"></i> Copiar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-6 space-y-2">
+                <button onclick="confirmPixPayment()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-semibold py-3 px-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-circle-check"></i> Já fiz o Pagamento
+                </button>
+                <button onclick="closePixModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium py-2 rounded-xl text-xs transition-colors">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application JavaScript -->
+    <script>
+        // Helper function to calculate average rating
+        function getAvgRating(apt) {
+            if (!apt.reviews || apt.reviews.length === 0) return 4.5;
+            const sum = apt.reviews.reduce((acc, r) => acc + r.rating, 0);
+            return sum / apt.reviews.length;
+        }
+
+        // Initial Mock Database of Apartments with Realistic Ratings & Constructive Feedback
+        let apartments = [
+            {
+                id: 1,
+                title: "Cobertura Duplex Vista Panorâmica",
+                intent: "comprar",
+                price: 1850000,
+                location: "Jardins, São Paulo",
+                rooms: 3,
+                baths: 4,
+                area: 210,
+                image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=800",
+                description: "Magnífica cobertura duplex com acabamento em mármore importado, piscina privativa aquecida, terraço gourmet e 3 vagas de garagem. Localização privilegiada nos Jardins.",
+                condo: "R$ 2.400 /mês",
+                iptu: "R$ 8.500 /ano",
+                amenities: ["Piscina Privativa", "Terraço Gourmet", "Ar Condicionado", "Portaria 24h", "Academia", "3 Vagas"],
+                reviews: [
+                    { name: "Carlos Eduardo", rating: 5, date: "15/10/2025", comment: "Imóvel sensacional! A vista do terraço gourmet no pôr do sol é incomparável." },
+                    { name: "Mariana Silva", rating: 4, date: "02/11/2025", comment: "Apartamento lindo e bem localizado. O condomínio é um pouco elevado, mas a infraestrutura justifica." },
+                    { name: "Lucas Prado", rating: 4, date: "12/01/2026", comment: "Excelente espaço nas suítes. Apenas a vaga da garagem exige uma manobra a mais." }
+                ]
+            },
+            {
+                id: 35,
+                title: "Apartamento de Luxo Batel",
+                intent: "comprar",
+                price: 1420000,
+                location: "Batel, Curitiba",
+                rooms: 3,
+                baths: 3,
+                area: 168,
+                image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=800",
+                description: "Excelente apartamento no coração do Batel em Curitiba. Ampla sacada gourmet, suíte master com hidro e acabamento refinado.",
+                condo: "R$ 1.100 /mês",
+                iptu: "R$ 3.200 /ano",
+                amenities: ["Sacada Gourmet", "Hidromassagem", "Portaria 24h", "2 Vagas Garagem"],
+                reviews: [
+                    { name: "Fernanda Lima", rating: 5, date: "20/01/2026", comment: "Batel é meu bairro preferido. Planta fantástica e suíte master ampla." },
+                    { name: "Gustavo Nogueira", rating: 4, date: "08/02/2026", comment: "Acabamento de primeira linha. Sacada gourmet super agradável." }
+                ]
+            },
+            {
+                id: 36,
+                title: "Residencial Parque Barigui",
+                intent: "comprar",
+                price: 1280000,
+                location: "Champagnat, Curitiba",
+                rooms: 3,
+                baths: 3,
+                area: 145,
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800",
+                description: "Belíssimo apartamento próximo ao Parque Barigui. Vista livre e permanente para a área verde, sol da manhã e lazer completo.",
+                condo: "R$ 950 /mês",
+                iptu: "R$ 2.900 /ano",
+                amenities: ["Vista Parque", "Piscina Aquecida", "Churrasqueira", "2 Vagas"],
+                reviews: [
+                    { name: "Roberto Mendes", rating: 4, date: "05/02/2026", comment: "Ótima iluminação solar de manhã. Muito perto do parque!" },
+                    { name: "Vanessa Camargo", rating: 3, date: "14/02/2026", comment: "O apartamento é muito bom, mas o trânsito no entorno em horários de pico exige paciência." }
+                ]
+            },
+            {
+                id: 2,
+                title: "Apartamento Moderno e Aconchegante",
+                intent: "alugar",
+                price: 4500,
+                location: "Pinheiros, São Paulo",
+                rooms: 2,
+                baths: 2,
+                area: 78,
+                image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&q=80&w=800",
+                description: "Lindo apartamento totalmente mobiliado em Pinheiros, próximo ao metrô. Conceito aberto, iluminação natural incrível, varanda envidraçada e prédio com lazer completo.",
+                condo: "R$ 850 /mês",
+                iptu: "R$ 220 /mês",
+                amenities: ["Mobiliado", "Varanda Envidraçada", "Piscina no Condomínio", "Pet Friendly", "1 Vaga", "Elevador Social"],
+                reviews: [
+                    { name: "Juliana Costa", rating: 5, date: "12/02/2026", comment: "Morar aqui é excelente, localização maravilhosa pertinho do metrô!" },
+                    { name: "Renato Diniz", rating: 4, date: "28/01/2026", comment: "Mobiliário moderno e bem mantido. Prédio com ótima academia." }
+                ]
+            },
+            {
+                id: 3,
+                title: "Residencial Alto da Boa Vista",
+                intent: "comprar",
+                price: 980000,
+                location: "Copacabana, Rio de Janeiro",
+                rooms: 3,
+                baths: 3,
+                area: 135,
+                image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&q=80&w=800",
+                description: "Apartamento espaçoso com vista parcial para o mar de Copacabana. Sala ampla em L, armários planejados em todos os cômodos e dependência completa de serviço.",
+                condo: "R$ 1.600 /mês",
+                iptu: "R$ 4.200 /ano",
+                amenities: ["Vista para o Mar", "Armários Embutidos", "Portaria 24h", "Salão de Festas", "2 Vagas"],
+                reviews: [
+                    { name: "Thiago Rocha", rating: 5, date: "18/01/2026", comment: "Vista linda e ventilado demais. Ótima infraestrutura." },
+                    { name: "Beatriz Alves", rating: 4, date: "01/02/2026", comment: "Edifício tradicional muito bem conservado. Quartos amplos." }
+                ]
+            },
+            {
+                id: 4,
+                title: "Studio Design Urban Curitiba",
+                intent: "alugar",
+                price: 2800,
+                location: "Batel, Curitiba",
+                rooms: 1,
+                baths: 1,
+                area: 45,
+                image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&q=80&w=800",
+                description: "Studio compacto com design industrial e sofisticado no coração do Batel. Totalmente equipado com eletrodomésticos de última geração e internet de alta velocidade inclusa.",
+                condo: "R$ 480 /mês",
+                iptu: "R$ 110 /mês",
+                amenities: ["Internet Inclusa", "Coworking no Prédio", "Lavanderia Coletiva", "Bicicletário", "Rooftop"],
+                reviews: [
+                    { name: "Marcelo Faria", rating: 4, date: "10/02/2026", comment: "Prático e funcional para quem trabalha de home office. O coworking no prédio ajuda muito." },
+                    { name: "Camila Paes", rating: 3, date: "22/01/2026", comment: "O espaço é ótimo, mas por ser studio é ideal para no máximo 1 pessoa." }
+                ]
+            },
+            {
+                id: 5,
+                title: "Apartamento Família Beira-Mar",
+                intent: "comprar",
+                price: 1450000,
+                location: "Beiramar Norte, Florianópolis",
+                rooms: 4,
+                baths: 4,
+                area: 190,
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800",
+                description: "Espetacular apartamento de frente para a Beiramar Norte em Florianópolis. Sol da manhã, sacada ampla com churrasqueira a carvão e acabamento de alto padrão.",
+                condo: "R$ 2.100 /mês",
+                iptu: "R$ 5.800 /ano",
+                amenities: ["Frente ao Mar", "Churrasqueira na Sacada", "Piscina Aquecida", "Quadra de Tênis", "3 Vagas"],
+                reviews: [
+                    { name: "Eduardo Siqueira", rating: 5, date: "04/01/2026", comment: "Qualidade de vida pura. Vista de tirar o fôlego da Beira-Mar." },
+                    { name: "Patrícia Moura", rating: 4, date: "19/02/2026", comment: "Condomínio clube espetacular, áreas de lazer impecáveis." }
+                ]
+            },
+            {
+                id: 6,
+                title: "Loft Conceito Minimalista",
+                intent: "alugar",
+                price: 3900,
+                location: "Vila Mariana, São Paulo",
+                rooms: 1,
+                baths: 2,
+                area: 65,
+                image: "https://images.unsplash.com/photo-1536376072261-38c75010e6c9?auto=format&fit=crop&q=80&w=800",
+                description: "Loft com pé-direito duplo, grandes janelas de vidro e excelente localização perto do Parque Ibirapuera. Projeto arquitetônico premiado.",
+                condo: "R$ 720 /mês",
+                iptu: "R$ 180 /mês",
+                amenities: ["Pé-Direito Duplo", "Próximo ao Parque", "Academia Completa", "Segurança 24h", "1 Vaga"],
+                reviews: [
+                    { name: "Sofia Ribeiro", rating: 5, date: "11/02/2026", comment: "Iluminação natural impecável! Fica super perto do Ibirapuera." },
+                    { name: "André Luiz", rating: 4, date: "03/01/2026", comment: "Projeto arquitetônico moderno e funcional." }
+                ]
+            },
+            {
+                id: 7,
+                title: "Apartamento Luxo Moema",
+                intent: "comprar",
+                price: 1320000,
+                location: "Moema, São Paulo",
+                rooms: 3,
+                baths: 3,
+                area: 118,
+                image: "https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&q=80&w=800",
+                description: "Apartamento reformado no coração de Moema Pássaros. Varanda gourmet envidraçada, marcenaria de alto nível e ar condicionado em todos os ambientes.",
+                condo: "R$ 1.400 /mês",
+                iptu: "R$ 4.500 /ano",
+                amenities: ["Varanda Gourmet", "Piscina Aquecida", "Playground", "2 Vagas Livres", "Portaria 24h"],
+                reviews: [
+                    { name: "Gabriel Toledo", rating: 5, date: "29/01/2026", comment: "Moema Pássaros dispensa comentários. Dá para fazer tudo a pé." },
+                    { name: "Juliana Peixoto", rating: 4, date: "15/02/2026", comment: "Varanda gourmet muito aconchegante para receber amigos." }
+                ]
+            },
+            {
+                id: 8,
+                title: "Studio Contemporâneo Ipanema",
+                intent: "alugar",
+                price: 5200,
+                location: "Ipanema, Rio de Janeiro",
+                rooms: 1,
+                baths: 1,
+                area: 42,
+                image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&q=80&w=800",
+                description: "Studio impecável a duas quadras da Praia de Ipanema. Decoração assinada por arquiteto, iluminação planejada e cozinha equipada.",
+                condo: "R$ 950 /mês",
+                iptu: "R$ 310 /mês",
+                amenities: ["Mobiliado", "Quadra da Praia", "Portaria 24h", "Ar Condicionado Split"],
+                reviews: [
+                    { name: "Bruna Xavier", rating: 5, date: "09/02/2026", comment: "Localização perfeita a poucos passos do posto 9 em Ipanema!" },
+                    { name: "Rodrigo Brandão", rating: 4, date: "17/01/2026", comment: "Studio estiloso e muito confortável para estadias médias/longas." }
+                ]
+            },
+            {
+                id: 9,
+                title: "Penthouse com Rooftop Exclusivo",
+                intent: "comprar",
+                price: 2600000,
+                location: "Jardim Europa, São Paulo",
+                rooms: 4,
+                baths: 5,
+                area: 310,
+                image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=800",
+                description: "Penthouse espetacular com terraço panorâmico, jacuzzi e espaço gourmet privativo. Ambientes amplos e integrados com vista 360° da cidade.",
+                condo: "R$ 3.800 /mês",
+                iptu: "R$ 12.000 /ano",
+                amenities: ["Jacuzzi Privativa", "Churrasqueira", "4 Vagas", "Depósito Privativo", "Segurança VIP"],
+                reviews: [
+                    { name: "Henrique Fontes", rating: 5, date: "25/01/2026", comment: "Uma joia no Jardim Europa. O terraço é o grande diferencial." },
+                    { name: "Tatiane Rezende", rating: 4, date: "06/02/2026", comment: "Privacidade absoluta e acabamento impecável em cada metro quadrado." }
+                ]
+            },
+            {
+                id: 10,
+                title: "Apartamento Executivo Ecoville",
+                intent: "alugar",
+                price: 3600,
+                location: "Ecoville, Curitiba",
+                rooms: 2,
+                baths: 2,
+                area: 88,
+                image: "https://images.unsplash.com/photo-1540518614846-7ede433c5172?auto=format&fit=crop&q=80&w=800",
+                description: "Apartamento andar alto em condomínio clube no Ecoville. Sacada ampla com churrasqueira, fechamento em Reiki e vaga dupla coberta.",
+                condo: "R$ 680 /mês",
+                iptu: "R$ 190 /mês",
+                amenities: ["Condomínio Clube", "Quadra Poliesportiva", "Sacada com Churrasqueira", "Piscina Coberta"],
+                reviews: [
+                    { name: "Felipe Castilho", rating: 4, date: "14/01/2026", comment: "Excelente infraestrutura no prédio. Sacada com churrasqueira fantástica." },
+                    { name: "Eliane Viana", rating: 3, date: "02/02/2026", comment: "Muito bom o apartamento, apenas os elevadores demoram um pouco nos horários de pico." }
+                ]
+            },
+            {
+                id: 11,
+                title: "Residencial Vista Mar Barra",
+                intent: "comprar",
+                price: 1150000,
+                location: "Barra da Tijuca, Rio de Janeiro",
+                rooms: 3,
+                baths: 3,
+                area: 125,
+                image: "https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&fit=crop&q=80&w=800",
+                description: "Excelente apartamento em condomínio tradicional da Barra da Tijuca com ônibus privativo, infraestrutura de lazer total e total segurança.",
+                condo: "R$ 1.800 /mês",
+                iptu: "R$ 3.900 /ano",
+                amenities: ["Ônibus do Condomínio", "Academia", "Sauna", "Balsa para a Praia", "2 Vagas"],
+                reviews: [
+                    { name: "Luciana Fragoso", rating: 4, date: "18/02/2026", comment: "Serviço de balsa para a praia facilita muito a rotina dos finais de semana." },
+                    { name: "Marcos Vinicius", rating: 4, date: "30/01/2026", comment: "Condomínio muito completo e seguro para a família." }
+                ]
+            },
+            {
+                id: 12,
+                title: "Loft Industrial Itaim Bibi",
+                intent: "alugar",
+                price: 6800,
+                location: "Itaim Bibi, São Paulo",
+                rooms: 1,
+                baths: 2,
+                area: 72,
+                image: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&q=80&w=800",
+                description: "Loft sofisticado com pé-direito alto, concreto visto, marcenaria completa e automação residencial no ponto mais nobre do Itaim Bibi.",
+                condo: "R$ 1.100 /mês",
+                iptu: "R$ 350 /mês",
+                amenities: ["Automação Residencial", "Fechadura Eletrônica", "Mobiliado", "Piscina com Raia"],
+                reviews: [
+                    { name: "Alexandre Borges", rating: 5, date: "10/01/2026", comment: "Design arrojado e moderno. Automação funciona perfeitamente." },
+                    { name: "Carla Esteves", rating: 4, date: "27/01/2026", comment: "Localização imbatível no Itaim. Ótima piscina com raia." }
+                ]
+            },
+            {
+                id: 13,
+                title: "Apartamento Familiar Savassi",
+                intent: "comprar",
+                price: 890000,
+                location: "Savassi, Belo Horizonte",
+                rooms: 3,
+                baths: 2,
+                area: 105,
+                image: "https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&q=80&w=800",
+                description: "Charmoso apartamento próximo à Praça da Savassi. Planta bem distribuída, sala ampla para dois ambientes e suíte master com closet.",
+                condo: "R$ 790 /mês",
+                iptu: "R$ 2.800 /ano",
+                amenities: ["Salão de Festas", "Elevador", "2 Vagas Paralelas", "Portaria Virtual"],
+                reviews: [
+                    { name: "Diego Sampaio", rating: 4, date: "15/01/2026", comment: "Aconchegante e pertinho dos melhores restaurantes da Savassi." },
+                    { name: "Helena Guimarães", rating: 4, date: "09/02/2026", comment: "Vagas paralelas na garagem são um alívio enorme." }
+                ]
+            },
+            {
+                id: 14,
+                title: "Studio Compacto Brooklin",
+                intent: "alugar",
+                price: 2900,
+                location: "Brooklin, São Paulo",
+                rooms: 1,
+                baths: 1,
+                area: 38,
+                image: "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&q=80&w=800",
+                description: "Studio funcional totalmente mobiliado ao lado da estação de metrô Brooklin. Prédio novo com lavanderia, coworking e espaço gourmet.",
+                condo: "R$ 490 /mês",
+                iptu: "R$ 130 /mês",
+                amenities: ["Mobiliado", "Próximo ao Metrô", "Coworking", "Lavanderia OMO", "Academia"],
+                reviews: [
+                    { name: "Victor Meireles", rating: 4, date: "21/01/2026", comment: "Super conveniente para quem precisa do metrô no dia a dia." },
+                    { name: "Sabrina Mello", rating: 3, date: "05/02/2026", comment: "Confortável para 1 pessoa, mas o espaço de armários poderia ser um pouco maior." }
+                ]
+            },
+            {
+                id: 15,
+                title: "Apartamento Vista Panorâmica Meia Praia",
+                intent: "comprar",
+                price: 2100000,
+                location: "Meia Praia, Itapema",
+                rooms: 4,
+                baths: 4,
+                area: 180,
+                image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=800",
+                description: "Frente mar em Itapema com sacada gourmet gigante, acabamentos em gesso e porcelanato 120x120. Área de lazer de resort.",
+                condo: "R$ 1.200 /mês",
+                iptu: "R$ 4.000 /ano",
+                amenities: ["Frente Mar", "Sacada Gourmet", "Gerador Próprio", "Piscina Infinita", "3 Vagas"],
+                reviews: [
+                    { name: "Cristiano Andrade", rating: 5, date: "12/01/2026", comment: "Verdadeiro sonho de consumo. Acabamento fino e sacada espetacular." },
+                    { name: "Rafaela Paiva", rating: 5, date: "02/02/2026", comment: "Piscina infinita voltada pro mar é perfeita!" }
+                ]
+            },
+            {
+                id: 16,
+                title: "Apartamento Moderno Perdizes",
+                intent: "alugar",
+                price: 4100,
+                location: "Perdizes, São Paulo",
+                rooms: 2,
+                baths: 2,
+                area: 75,
+                image: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&q=80&w=800",
+                description: "Apartamento aconchegante com piso em madeira natural, varanda gourmet e armários embutidos de altíssima qualidade em rua tranquila.",
+                condo: "R$ 780 /mês",
+                iptu: "R$ 210 /mês",
+                amenities: ["Varanda", "Armários Embutidos", "Piscina", "Salão de Jogos", "1 Vaga Coberta"],
+                reviews: [
+                    { name: "Thiago Matos", rating: 4, date: "16/01/2026", comment: "Rua super arborizada e tranquila em Perdizes. Apartamento muito bom." },
+                    { name: "Renata Godoy", rating: 4, date: "08/02/2026", comment: "Piso em madeira de verdade traz um aconchego ótimo." }
+                ]
+            },
+            {
+                id: 17,
+                title: "Cobertura Horizontal Leblon",
+                intent: "comprar",
+                price: 3900000,
+                location: "Leblon, Rio de Janeiro",
+                rooms: 3,
+                baths: 4,
+                area: 240,
+                image: "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&q=80&w=800",
+                description: "Raríssima cobertura horizontal no Leblon com terraço privativo, piscina, churrasqueira e vista verde para o Morro Dois Irmãos.",
+                condo: "R$ 3.200 /mês",
+                iptu: "R$ 11.500 /ano",
+                amenities: ["Piscina Privativa", "Terraço", "Vista Morro 2 Irmãos", "Portaria 24h", "2 Vagas"],
+                reviews: [
+                    { name: "Guilherme Siqueira", rating: 5, date: "07/02/2026", comment: "Cobertura única no Leblon. Sensação de morar em uma casa nas alturas." },
+                    { name: "Isabela Franco", rating: 5, date: "19/01/2026", comment: "Privacidade total no terraço com piscina." }
+                ]
+            },
+            {
+                id: 18,
+                title: "Studio Smart Água Verde",
+                intent: "alugar",
+                price: 2400,
+                location: "Água Verde, Curitiba",
+                rooms: 1,
+                baths: 1,
+                area: 40,
+                image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=800",
+                description: "Studio compacto com fechadura digital, sacada com churrasqueira a carvão e excelente insolação no bairro Água Verde.",
+                condo: "R$ 410 /mês",
+                iptu: "R$ 95 /mês",
+                amenities: ["Churrasqueira na Sacada", "Fechadura Digital", "Garagem Coberta", "Espaço Pet"],
+                reviews: [
+                    { name: "Daniela Corrêa", rating: 4, date: "13/02/2026", comment: "Churrasqueira a carvão na sacada de um studio é um luxo!" },
+                    { name: "Breno Martins", rating: 4, date: "24/01/2026", comment: "Ótimo custo-benefício no Água Verde." }
+                ]
+            },
+            {
+                id: 19,
+                title: "Apartamento Clássico Higienópolis",
+                intent: "comprar",
+                price: 1650000,
+                location: "Higienópolis, São Paulo",
+                rooms: 3,
+                baths: 3,
+                area: 165,
+                image: "https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&q=80&w=800",
+                description: "Apartamento clássico em prédio icônico com pé-direito alto, amplas janelas e piso em taco de madeira restaurado. Próximo ao Parque Buenos Aires.",
+                condo: "R$ 1.900 /mês",
+                iptu: "R$ 5.100 /ano",
+                amenities: ["Pé-Direito Alto", "Piso de Taco", "Gerador no Prédio", "Vaga Demarcada"],
+                reviews: [
+                    { name: "Otávio Neves", rating: 5, date: "31/01/2026", comment: "Arquitetura clássica com janelões incríveis. Muito charmosa!" },
+                    { name: "Clara Vasconcelos", rating: 4, date: "11/02/2026", comment: "Ambientes super espaçosos e ventilados." }
+                ]
+            },
+            {
+                id: 20,
+                title: "Flat Decorado Vila Olímpia",
+                intent: "alugar",
+                price: 5900,
+                location: "Vila Olímpia, São Paulo",
+                rooms: 1,
+                baths: 1,
+                area: 50,
+                image: "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&q=80&w=800",
+                description: "Flat completo com serviços inclusos de camareira, recepção 24h e vaga com manobrista. Perfeito para executivos.",
+                condo: "R$ 1.300 /mês",
+                iptu: "R$ 290 /mês",
+                amenities: ["Serviço de Arrumação", "Manobrista", "Sauna", "Piscina Aquecida", "Academia complete"],
+                reviews: [
+                    { name: "Fábio Garcia", rating: 4, date: "18/01/2026", comment: "Praticidade total com serviço de camareira diário." },
+                    { name: "Vanessa Lins", rating: 4, date: "04/02/2026", comment: "Ótima estrutura para quem vive na correria da Vila Olímpia." }
+                ]
+            },
+            {
+                id: 21,
+                title: "Apartamento Frente Parque Flamboyant",
+                intent: "comprar",
+                price: 1050000,
+                location: "Jardim Goiás, Goiânia",
+                rooms: 3,
+                baths: 3,
+                area: 130,
+                image: "https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&q=80&w=800",
+                description: "Varanda gourmet integrada com cortina de vidro e vista perpétua para o Parque Flamboyant. Suíte master com hidromassagem.",
+                condo: "R$ 890 /mês",
+                iptu: "R$ 2.400 /ano",
+                amenities: ["Vista Parque", "Varanda Integrada", "Hidromassagem", "Lazer Completo", "2 Vagas"],
+                reviews: [
+                    { name: "Leandro Fontes", rating: 5, date: "22/01/2026", comment: "A vista para o Parque Flamboyant é o ponto forte do imóvel." },
+                    { name: "Larissa Pires", rating: 4, date: "14/02/2026", comment: "Varanda bem integrada com a sala, espaço de convivência excelente." }
+                ]
+            },
+            {
+                id: 22,
+                title: "Apartamento Minimalista Moinhos de Vento",
+                intent: "alugar",
+                price: 3800,
+                location: "Moinhos de Vento, Porto Alegre",
+                rooms: 2,
+                baths: 2,
+                area: 82,
+                image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=800",
+                description: "Apartamento super moderno no bairro mais desejado de Porto Alegre. Cozinha americana, lareira na sala e excelente orientação solar.",
+                condo: "R$ 620 /mês",
+                iptu: "R$ 170 /mês",
+                amenities: ["Lareira", "Cozinha Americana", "Vaga Garagem", "Portaria Guarita"],
+                reviews: [
+                    { name: "Maurício Klein", rating: 4, date: "09/01/2026", comment: "Lareira aconchegante para os dias frios de Porto Alegre." },
+                    { name: "Carolina Becker", rating: 4, date: "01/02/2026", comment: "Localização agradável perto do Parque Moinhos." }
+                ]
+            },
+            {
+                id: 23,
+                title: "Residencial Alto Padrão Campo Belo",
+                intent: "comprar",
+                price: 1550000,
+                location: "Campo Belo, São Paulo",
+                rooms: 3,
+                baths: 4,
+                area: 142,
+                image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&q=80&w=800",
+                description: "Planta moderna com hall privativo, depósito individual na garagem e tratamento acústico nas esquadrias dos dormitórios.",
+                condo: "R$ 1.500 /mês",
+                iptu: "R$ 4.900 /ano",
+                amenities: ["Elevador Privativo", "Isolamento Acústico", "Piscina Coberta", "Quadra Squash"],
+                reviews: [
+                    { name: "Luciano Ramos", rating: 5, date: "15/02/2026", comment: "Isolamento acústico realmente cumpre o que promete. Silêncio absoluto." },
+                    { name: "Viviane Prado", rating: 4, date: "20/01/2026", comment: "Elevador com hall privativo dá uma exclusividade incrível." }
+                ]
+            },
+            {
+                id: 24,
+                title: "Apartamento Compacto Gonzaga",
+                intent: "alugar",
+                price: 3100,
+                location: "Gonzaga, Santos",
+                rooms: 2,
+                baths: 1,
+                area: 68,
+                image: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&q=80&w=800",
+                description: "Apartamento a poucas quadras da praia no coração do Gonzaga. Próximo a shoppings, restaurantes e comércios da região.",
+                condo: "R$ 540 /mês",
+                iptu: "R$ 140 /mês",
+                amenities: ["Próximo à Praia", "Portaria 24h", "Garagem Coberta", "Armários Embutidos"],
+                reviews: [
+                    { name: "Caio Junqueira", rating: 4, date: "03/02/2026", comment: "Localização estratégica no Gonzaga. Dá para fazer tudo sem carro." },
+                    { name: "Aline Barreto", rating: 3, date: "17/01/2026", comment: "Prédio um pouco antigo, mas o apartamento interno está bem reformado." }
+                ]
+            },
+            {
+                id: 25,
+                title: "Apartamento Garden Vila Madalena",
+                intent: "comprar",
+                price: 1780000,
+                location: "Vila Madalena, São Paulo",
+                rooms: 2,
+                baths: 3,
+                area: 150,
+                image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=800",
+                description: "Apartamento estilo Garden com quintal privativo gramado, churrasqueira e pergolado de madeira. Parece uma casa em plena Vila Madalena.",
+                condo: "R$ 1.700 /mês",
+                iptu: "R$ 5.400 /ano",
+                amenities: ["Quintal Privativo", "Garden", "Churrasqueira", "Pet Friendly", "2 Vagas"],
+                reviews: [
+                    { name: "Flávia Toledo", rating: 5, date: "11/01/2026", comment: "Perfeito para quem tem cachorros! O jardim privativo é o máximo." },
+                    { name: "Gabriel Nery", rating: 4, date: "05/02/2026", comment: "Atmosfera de casa com a segurança de um prédio." }
+                ]
+            },
+            {
+                id: 26,
+                title: "Studio Prime Centro Cívico",
+                intent: "alugar",
+                price: 2200,
+                location: "Centro Cívico, Curitiba",
+                rooms: 1,
+                baths: 1,
+                area: 36,
+                image: "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&q=80&w=800",
+                description: "Studio semi-mobiliado ideal para estudantes ou profissionais. Prédio moderno com bicicletário, academia no rooftop e lavanderia.",
+                condo: "R$ 380 /mês",
+                iptu: "R$ 85 /mês",
+                amenities: ["Academia Rooftop", "Bicicletário", "Lavanderia Coletiva", "Portaria Remota"],
+                reviews: [
+                    { name: "Lucas Aguiar", rating: 4, date: "12/02/2026", comment: "Ótimo para estudantes ou quem trabalha nos órgãos públicos perto do Centro Cívico." },
+                    { name: "Natália Resende", rating: 3, date: "29/01/2026", comment: "Prático e limpo. Poderia ter uma vaga de garagem coberta." }
+                ]
+            },
+            {
+                id: 27,
+                title: "Apartamento Família Mansão Horto Florestal",
+                intent: "comprar",
+                price: 2400000,
+                location: "Horto Florestal, Salvador",
+                rooms: 4,
+                baths: 5,
+                area: 235,
+                image: "https://images.unsplash.com/photo-1600607687644-c7171b42498b?auto=format&fit=crop&q=80&w=800",
+                description: "Residencial de altíssimo padrão no Horto Florestal. Varanda gourmet panorâmica, 4 suítes, infraestrutura completa de lazer e quadra de tênis.",
+                condo: "R$ 2.600 /mês",
+                iptu: "R$ 7.200 /ano",
+                amenities: ["4 Suítes", "Quadra de Tênis", "Piscina Aquecida", "4 Vagas", "Portaria Blindada"],
+                reviews: [
+                    { name: "Jorge Bahia", rating: 5, date: "02/01/2026", comment: "Imóvel espetacular no Horto. Quatro suítes muito amplas." },
+                    { name: "Cláudia Pitangui", rating: 5, date: "18/02/2026", comment: "Segurança de alto nível e área verde preservada." }
+                ]
+            },
+            {
+                id: 28,
+                title: "Apartamento Vista Mar Jurere Internacional",
+                intent: "alugar",
+                price: 8500,
+                location: "Jurerê Internacional, Florianópolis",
+                rooms: 3,
+                baths: 3,
+                area: 140,
+                image: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&q=80&w=800",
+                description: "Apartamento sofisticado mobiliado em Jurerê Internacional. Ampla sacada com churrasqueira, vista para o mar e acabamento impecável.",
+                condo: "R$ 1.800 /mês",
+                iptu: "R$ 480 /mês",
+                amenities: ["Mobiliado Premium", "Vista Mar", "Piscina no Condomínio", "2 Vagas Garagem"],
+                reviews: [
+                    { name: "Sérgio Abreu", rating: 5, date: "14/01/2026", comment: "Jurerê dispensa comentários. Apartamento impecável e super luxuoso." },
+                    { name: "Camilla Ferraz", rating: 4, date: "08/02/2026", comment: "Mobiliário elegante e vista privilegiada." }
+                ]
+            },
+            {
+                id: 29,
+                title: "Apartamento Moderno Santana",
+                intent: "comprar",
+                price: 820000,
+                location: "Santana, São Paulo",
+                rooms: 3,
+                baths: 2,
+                area: 96,
+                image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=800",
+                description: "Apartamento reformado próximo à Braz Leme. Varanda gourmet integrada com a sala, móveis planejados em todos os ambientes.",
+                condo: "R$ 750 /mês",
+                iptu: "R$ 2.300 /ano",
+                amenities: ["Varanda Gourmet", "Próximo à Braz Leme", "Academia", "2 Vagas Garagem"],
+                reviews: [
+                    { name: "Fabiano Conti", rating: 4, date: "26/01/2026", comment: "Planta muito bem aproveitada e ótima localização na Zona Norte." },
+                    { name: "Érika Muniz", rating: 4, date: "10/02/2026", comment: "Armários planejados de boa qualidade nos quartos." }
+                ]
+            },
+            {
+                id: 30,
+                title: "Studio Contemporâneo Lourdes",
+                intent: "alugar",
+                price: 3300,
+                location: "Lourdes, Belo Horizonte",
+                rooms: 1,
+                baths: 1,
+                area: 44,
+                image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=800",
+                description: "Studio super charmoso no bairro Lourdes. Decoração contemporânea, varanda charmosa e condomínio com lazer na cobertura.",
+                condo: "R$ 510 /mês",
+                iptu: "R$ 140 /mês",
+                amenities: ["Mobiliado", "Lazer Cobertura", "Portaria 24h", "1 Vaga"],
+                reviews: [
+                    { name: "Pedro Henrique", rating: 4, date: "19/01/2026", comment: "Bairro muito seguro e agradável para caminhadas. Studio bem decorado." },
+                    { name: "Lívia Drumond", rating: 3, date: "07/02/2026", comment: "Decoração linda! Só faltou um espaço um pouco maior na cozinha." }
+                ]
+            },
+            {
+                id: 31,
+                title: "Residencial Neo Luxo Pinheiros",
+                intent: "comprar",
+                price: 1980000,
+                location: "Pinheiros, São Paulo",
+                rooms: 3,
+                baths: 4,
+                area: 155,
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800",
+                description: "Projeto assinado por renomado escritório de arquitetura em Pinheiros. Suíte master com closet walk-in e sacada privativa.",
+                condo: "R$ 1.950 /mês",
+                iptu: "R$ 6.200 /ano",
+                amenities: ["Arquitetura Assinada", "Walk-in Closet", "Piscina Raia 25m", "3 Vagas"],
+                reviews: [
+                    { name: "Matheus Arantes", rating: 5, date: "03/02/2026", comment: "Arquitetura fantástica. Suíte master dos sonhos." },
+                    { name: "Giovanna Rossi", rating: 4, date: "16/01/2026", comment: "Piscina com raia de 25 metros sensacional para treinar." }
+                ]
+            },
+            {
+                id: 32,
+                title: "Loft Compacto Botafogo",
+                intent: "alugar",
+                price: 4300,
+                location: "Botafogo, Rio de Janeiro",
+                rooms: 1,
+                baths: 1,
+                area: 52,
+                image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&q=80&w=800",
+                description: "Loft com vista para o Cristo Redentor em Botafogo. Próximo ao metrô e polos gastronômicos. Iluminação natural abundante.",
+                condo: "R$ 690 /mês",
+                iptu: "R$ 210 /mês",
+                amenities: ["Vista Cristo Redentor", "Próximo Metrô", "Varanda", "Mobiliado"],
+                reviews: [
+                    { name: "Bernardo Falcão", rating: 5, date: "23/01/2026", comment: "Tomar um café na varanda vendo o Cristo Redentor não tem preço." },
+                    { name: "Camila Nogueira", rating: 4, date: "11/02/2026", comment: "Muito perto do metrô de Botafogo e dos bares descolados." }
+                ]
+            },
+            {
+                id: 33,
+                title: "Apartamento Espaçoso Graça",
+                intent: "comprar",
+                price: 950000,
+                location: "Graça, Salvador",
+                rooms: 3,
+                baths: 3,
+                area: 128,
+                image: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&q=80&w=800",
+                description: "Apartamento amplo em bairro tradicional de Salvador. Sol da manhã, dependência completa e 2 vagas soltas.",
+                condo: "R$ 980 /mês",
+                iptu: "R$ 2.900 /ano",
+                amenities: ["Sol da Manhã", "Portaria 24h", "Salão de Festas", "2 Vagas Soltas"],
+                reviews: [
+                    { name: "Antônio Cerqueira", rating: 4, date: "30/01/2026", comment: "Bairro nobre e tradicional. Apartamento bem arejado." },
+                    { name: "Mariela Castro", rating: 4, date: "08/02/2026", comment: "Vagas soltas facilitam demais a rotina." }
+                ]
+            },
+            {
+                id: 34,
+                title: "Apartamento Vista Mar Boa Viagem",
+                intent: "comprar",
+                price: 1120000,
+                location: "Boa Viagem, Recife",
+                rooms: 3,
+                baths: 3,
+                area: 120,
+                image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=800",
+                description: "Apartamento em andar alto na Avenida Boa Viagem. Sala ampla 3 ambientes, varanda integrada e vista panorâmica para o oceano.",
+                condo: "R$ 1.100 /mês",
+                iptu: "R$ 3.600 /ano",
+                amenities: ["Vista Panorâmica Mar", "Varanda Integrada", "Piscina", "2 Vagas"],
+                reviews: [
+                    { name: "Robson Cavalcanti", rating: 5, date: "17/01/2026", comment: "Vista definitiva para a orla de Boa Viagem. Espetacular." },
+                    { name: "Tânia Vasconcelos", rating: 4, date: "02/02/2026", comment: "Brisa constante do mar deixa o apartamento muito fresco." }
+                ]
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        function handleSearch() {
+            const intent = document.getElementById('search-intent').value;
+            currentFilter = intent;
+            updateTabStyles();
+            applySortAndFilter();
+
+            // Scroll suave até o catálogo
+            const catalogElem = document.getElementById('catalogo');
+            if (catalogElem) {
+                catalogElem.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function filterCatalog(type) {
+            currentFilter = type;
+            updateTabStyles();
+            
+            // Limpa o campo de localização ao mudar a aba para ver todos do tipo
+            const locationSelect = document.getElementById('search-location');
+            if (locationSelect) locationSelect.value = '';
+
+            applySortAndFilter();
+        }
+
+        function applySortAndFilter() {
+            const intent = currentFilter;
+            const location = (document.getElementById('search-location')?.value || '').toLowerCase().trim();
+            const sortOrder = document.getElementById('sort-order')?.value || 'default';
+
+            let filtered = apartments.filter(apt => {
+                const matchIntent = (intent === 'all' || apt.intent === intent);
+                const matchLocation = (!location || apt.location.toLowerCase().includes(location));
+                return matchIntent && matchLocation;
+            });
+
+            // Aplicar Ordenação por Preço, Título ou Avaliações (Rating)
+            if (sortOrder === 'rating-desc') {
+                filtered.sort((a, b) => getAvgRating(b) - getAvgRating(a));
+            } else if (sortOrder === 'rating-asc') {
+                filtered.sort((a, b) => getAvgRating(a) - getAvgRating(b));
+            } else if (sortOrder === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortOrder === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortOrder === 'name-asc') {
+                filtered.sort((a, b) => a.title.localeCompare(b.title));
+            } else if (sortOrder === 'name-desc') {
+                filtered.sort((a, b) => b.title.localeCompare(a.title));
+            }
+
+            renderApartments(filtered);
+        }
+
+        function updateTabStyles() {
+            const tabs = ['all', 'comprar', 'alugar'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (btn) {
+                    if (t === currentFilter) {
+                        btn.className = "px-4 py-2 rounded-lg text-sm font-medium transition-all bg-white text-navy-900 shadow-sm font-semibold";
+                    } else {
+                        btn.className = "px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-navy-900";
+                    }
+                }
+            });
+        }
+
+        function renderApartments(list) {
+            const grid = document.getElementById('apartments-grid');
+            const emptyState = document.getElementById('empty-state');
+
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            if (list.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            list.forEach(apt => {
+                const isRent = apt.intent === 'alugar';
+                const formattedPrice = isRent 
+                    ? `R$ ${apt.price.toLocaleString('pt-BR')} <span class="text-xs font-normal text-slate-500">/mês</span>`
+                    : `R$ ${apt.price.toLocaleString('pt-BR')}`;
+
+                const badgeBg = isRent ? 'bg-amber-500 text-white' : 'bg-navy-900 text-gold-500';
+                const badgeText = isRent ? 'ALUGAR' : 'COMPRAR';
+                const avgRating = getAvgRating(apt).toFixed(1);
+
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 border border-slate-100 flex flex-col group";
+                
+                card.innerHTML = `
+                    <div class="relative overflow-hidden h-56">
+                        <img src="${apt.image}" alt="${apt.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&q=80&w=800'">
+                        <span class="absolute top-4 left-4 ${badgeBg} px-3 py-1 rounded-full text-[11px] font-bold tracking-wider shadow-md uppercase">
+                            ${badgeText}
+                        </span>
+                        <span class="absolute top-4 right-4 bg-navy-900/80 backdrop-blur-md text-gold-500 px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 shadow-md">
+                            <i class="fa-solid fa-star"></i> ${avgRating}
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-semibold text-gold-600 flex items-center gap-1 mb-1">
+                                <i class="fa-solid fa-location-dot"></i> ${apt.location}
+                            </div>
+                            <h3 class="text-lg font-bold text-navy-900 line-clamp-1 group-hover:text-gold-600 transition-colors">${apt.title}</h3>
+                            <p class="text-xs text-slate-500 mt-2 line-clamp-2 font-light">${apt.description}</p>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-slate-100">
+                            <!-- Specs -->
+                            <div class="flex items-center justify-between text-xs text-slate-600 mb-4">
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-bed text-gold-500"></i> ${apt.rooms} Qts</span>
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-bath text-gold-500"></i> ${apt.baths} Ban</span>
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-ruler-combined text-gold-500"></i> ${apt.area} m²</span>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-[10px] text-slate-400 block uppercase font-semibold">Valor</span>
+                                    <span class="text-lg font-bold text-navy-900">${formattedPrice}</span>
+                                </div>
+                                <button onclick="openDetailModal(${apt.id})" class="bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 text-xs font-semibold px-4 py-2.5 rounded-xl transition-all">
+                                    Ver Detalhes
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openDetailModal(id) {
+            const apt = apartments.find(a => a.id === id);
+            if (!apt) return;
+
+            // Garantir que exista lista de avaliações
+            if (!apt.reviews) {
+                apt.reviews = [
+                    { name: "Cliente Verificado", rating: 5, date: "Há poucos dias", comment: "Excelente localização e estrutura impecável!" }
+                ];
+            }
+
+            const modal = document.getElementById('detail-modal');
+            const content = document.getElementById('detail-modal-content');
+
+            const isRent = apt.intent === 'alugar';
+            const formattedPrice = isRent 
+                ? `R$ ${apt.price.toLocaleString('pt-BR')} /mês`
+                : `R$ ${apt.price.toLocaleString('pt-BR')}`;
+
+            const amenitiesHTML = apt.amenities 
+                ? apt.amenities.map(item => `<span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5"><i class="fa-solid fa-check text-gold-500"></i> ${item}</span>`).join('')
+                : '';
+
+            // Média de Avaliações
+            const avgRating = (apt.reviews.reduce((acc, r) => acc + r.rating, 0) / apt.reviews.length).toFixed(1);
+
+            // Renderizar Lista de Avaliações
+            const reviewsHTML = apt.reviews.map(r => `
+                <div class="bg-slate-50 border border-slate-100 p-4 rounded-2xl space-y-2">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-navy-900 text-gold-500 font-bold text-xs flex items-center justify-center">
+                                ${r.name.charAt(0)}
+                            </div>
+                            <div>
+                                <h5 class="text-xs font-bold text-navy-900">${r.name}</h5>
+                                <span class="text-[10px] text-slate-400">${r.date}</span>
+                            </div>
+                        </div>
+                        <div class="text-gold-500 text-xs flex gap-0.5">
+                            ${Array.from({length: 5}, (_, i) => `<i class="${i < r.rating ? 'fa-solid' : 'fa-regular'} fa-star"></i>`).join('')}
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600 font-light leading-relaxed">${r.comment}</p>
+                </div>
+            `).join('');
+
+            content.innerHTML = `
+                <div class="relative">
+                    <img src="${apt.image}" alt="${apt.title}" class="w-full h-72 sm:h-96 object-cover rounded-t-3xl" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&q=80&w=800'">
+                    <button onclick="closeDetailModal()" class="absolute top-4 right-4 bg-black/50 hover:bg-black/80 text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors backdrop-blur-md">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                    <span class="absolute bottom-4 left-4 bg-navy-900/90 text-gold-500 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+                        ${apt.intent === 'alugar' ? 'Disponível para Aluguel' : 'Disponível para Venda'}
+                    </span>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <div class="text-xs font-semibold text-gold-600 flex items-center gap-1 mb-1">
+                                <i class="fa-solid fa-location-dot"></i> ${apt.location}
+                            </div>
+                            <div class="flex items-center gap-1 text-gold-500 text-xs font-bold bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/20">
+                                <i class="fa-solid fa-star"></i> ${avgRating} (${apt.reviews.length} ${apt.reviews.length === 1 ? 'avaliação' : 'avaliações'})
+                            </div>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-navy-900">${apt.title}</h2>
+                        <p class="text-2xl font-bold text-gold-600 mt-2">${formattedPrice}</p>
+                    </div>
+
+                    <!-- Details Stats Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-100 text-center">
+                        <div>
+                            <span class="text-xs text-slate-400 block font-medium">Área Útil</span>
+                            <span class="text-base font-bold text-navy-900"><i class="fa-solid fa-ruler-combined text-gold-500"></i> ${apt.area} m²</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block font-medium">Quartos</span>
+                            <span class="text-base font-bold text-navy-900"><i class="fa-solid fa-bed text-gold-500"></i> ${apt.rooms}</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block font-medium">Banheiros</span>
+                            <span class="text-base font-bold text-navy-900"><i class="fa-solid fa-bath text-gold-500"></i> ${apt.baths}</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block font-medium">Condomínio</span>
+                            <span class="text-base font-bold text-navy-900">${apt.condo || 'Consulte'}</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-navy-900 text-sm uppercase tracking-wider mb-2">Descrição do Imóvel</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed font-light">${apt.description}</p>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-navy-900 text-sm uppercase tracking-wider mb-3">Diferenciais e Comodidades</h4>
+                        <div class="flex flex-wrap gap-2">
+                            ${amenitiesHTML}
+                        </div>
+                    </div>
+
+                    <!-- Seção de Avaliações -->
+                    <div class="pt-4 border-t border-slate-100 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-bold text-navy-900 text-sm uppercase tracking-wider">Avaliações dos Clientes</h4>
+                            <span class="text-xs text-slate-500 font-medium"><i class="fa-solid fa-comments text-gold-500"></i> ${apt.reviews.length} Opiniões</span>
+                        </div>
+
+                        <!-- Lista de comentários -->
+                        <div class="space-y-3 max-h-60 overflow-y-auto pr-1">
+                            ${reviewsHTML}
+                        </div>
+
+                        <!-- Form para Nova Avaliação -->
+                        <div class="bg-slate-100/70 p-4 rounded-2xl border border-slate-200 mt-4">
+                            <h5 class="text-xs font-bold text-navy-900 mb-2 uppercase tracking-wider">Deixe sua Avaliação</h5>
+                            <form onsubmit="submitReview(event, ${apt.id})" class="space-y-3">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    <input type="text" id="review-user-name" required placeholder="Seu Nome" class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-gold-500">
+                                    <div class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-1.5">
+                                        <span class="text-[11px] text-slate-500 font-medium">Nota:</span>
+                                        <select id="review-user-rating" class="bg-transparent text-xs font-bold text-gold-600 focus:outline-none cursor-pointer flex-1">
+                                            <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+                                            <option value="4">⭐⭐⭐⭐ (4/5)</option>
+                                            <option value="3">⭐⭐⭐ (3/5)</option>
+                                            <option value="2">⭐⭐ (2/5)</option>
+                                            <option value="1">⭐ (1/5)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <textarea id="review-user-comment" required rows="2" placeholder="Escreva o que achou deste apartamento..." class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-gold-500"></textarea>
+                                <button type="submit" class="w-full bg-navy-900 hover:bg-slate-800 text-white font-semibold py-2 rounded-xl text-xs transition-colors shadow-sm flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-paper-plane text-gold-500"></i> Enviar Avaliação
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="text-xs text-slate-400">
+                            IPTU estimado: <strong class="text-slate-600">${apt.iptu || 'Sob consulta'}</strong>
+                        </div>
+                        <div class="flex gap-3 w-full sm:w-auto">
+                            <button onclick="showToast('Interesse registrado! Nosso corretor entrará em contato.')" class="flex-1 sm:flex-none bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3 rounded-xl text-sm transition-all flex items-center justify-center gap-2 shadow-md">
+                                <i class="fa-brands fa-whatsapp"></i> Tenho Interesse
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function submitReview(e, aptId) {
+            e.preventDefault();
+            const name = document.getElementById('review-user-name').value.trim();
+            const rating = parseInt(document.getElementById('review-user-rating').value);
+            const comment = document.getElementById('review-user-comment').value.trim();
+
+            const apt = apartments.find(a => a.id === aptId);
+            if (apt) {
+                if (!apt.reviews) apt.reviews = [];
+                apt.reviews.unshift({
+                    name: name || "Anônimo",
+                    rating: rating,
+                    date: "Hoje",
+                    comment: comment
+                });
+
+                showToast("Sua avaliação foi enviada com sucesso!");
+                openDetailModal(aptId); // Reabre o modal atualizado
+            }
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detail-modal');
+            const content = document.getElementById('detail-modal-content');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+
+        function openRegisterModal() {
+            const modal = document.getElementById('register-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeRegisterModal() {
+            const modal = document.getElementById('register-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        let pendingProperty = null;
+
+        function handleRegisterProperty(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('prop-title').value;
+            const intent = document.getElementById('prop-intent').value;
+            const price = parseFloat(document.getElementById('prop-price').value);
+            const location = document.getElementById('prop-location').value;
+            const rooms = parseInt(document.getElementById('prop-rooms').value);
+            const baths = parseInt(document.getElementById('prop-baths').value);
+            const area = parseInt(document.getElementById('prop-area').value);
+            const image = document.getElementById('prop-image').value;
+            const description = document.getElementById('prop-desc').value;
+
+            const selectedPlan = document.querySelector('input[name="plan"]:checked')?.value || '15';
+
+            pendingProperty = {
+                id: Date.now(),
+                title,
+                intent,
+                price,
+                location,
+                rooms,
+                baths,
+                area,
+                image,
+                description,
+                condo: "R$ 650 /mês",
+                iptu: "R$ 1.200 /ano",
+                amenities: ["Novo Anúncio", "Portaria 24h", "Varanda"]
+            };
+
+            closeRegisterModal();
+            openPixModal(selectedPlan);
+        }
+
+        function openPixModal(planAmount) {
+            document.getElementById('pix-amount-display').innerText = `R$ ${parseFloat(planAmount).toFixed(2).replace('.', ',')}`;
+            const pixModal = document.getElementById('pix-modal');
+            pixModal.classList.remove('hidden');
+            pixModal.classList.add('flex');
+        }
+
+        function closePixModal() {
+            const pixModal = document.getElementById('pix-modal');
+            pixModal.classList.add('hidden');
+            pixModal.classList.remove('flex');
+        }
+
+        function copyPixKey() {
+            const pixKey = "445 427 608 04";
+            
+            const tempInput = document.createElement("input");
+            tempInput.value = "44542760804";
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            const btn = document.getElementById('btn-copy-pix');
+            btn.innerHTML = `<i class="fa-solid fa-check"></i> Copiado!`;
+            btn.classList.replace('bg-navy-900', 'bg-emerald-600');
+
+            setTimeout(() => {
+                btn.innerHTML = `<i class="fa-regular fa-copy"></i> Copiar`;
+                btn.classList.replace('bg-emerald-600', 'bg-navy-900');
+            }, 2000);
+
+            showToast("Chave Pix copiada com sucesso!");
+        }
+
+        function confirmPixPayment() {
+            if (pendingProperty) {
+                apartments.unshift(pendingProperty);
+                pendingProperty = null;
+                applySortAndFilter();
+                document.getElementById('property-form').reset();
+            }
+
+            closePixModal();
+            showToast("Pagamento Pix confirmado! Seu imóvel foi publicado com sucesso.");
+            
+            const catalogElem = document.getElementById('catalogo');
+            if (catalogElem) {
+                catalogElem.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            showToast('Obrigado! E-mail cadastrado com sucesso na nossa newsletter.');
+            e.target.reset();
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = "bg-navy-900 text-white text-xs sm:text-sm px-5 py-3 rounded-xl shadow-2xl border border-gold-500/30 flex items-center gap-3 transform translate-y-5 opacity-0 transition-all duration-300";
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-gold-500 text-base"></i> ${message}`;
+            
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-5', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-5');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        window.onload = function() {
+            applySortAndFilter();
+        };
+    </script>
+</body>
+</html>
