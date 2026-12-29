@@ -152,25 +152,6 @@
                 </div>
             </div>
 
-            <!-- Hero Stats Box -->
-            <div class="lg:col-span-5 hidden lg:grid grid-cols-2 gap-4">
-                <div class="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-2xl text-center shadow-xl">
-                    <div class="text-3xl font-bold text-gold-500 mb-1">+500</div>
-                    <div class="text-sm text-slate-300">Imóveis Disponíveis</div>
-                </div>
-                <div class="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-2xl text-center shadow-xl">
-                    <div class="text-3xl font-bold text-gold-500 mb-1">98%</div>
-                    <div class="text-sm text-slate-300">Clientes Satisfeitos</div>
-                </div>
-                <div class="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-2xl text-center shadow-xl">
-                    <div class="text-3xl font-bold text-gold-500 mb-1">R$ 15</div>
-                    <div class="text-sm text-slate-300">Taxa de Anúncio Inicial</div>
-                </div>
-                <div class="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-2xl text-center shadow-xl">
-                    <div class="text-3xl font-bold text-gold-500 mb-1">24/7</div>
-                    <div class="text-sm text-slate-300">Suporte Especializado</div>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -180,6 +161,7 @@
             <div>
                 <span class="text-gold-600 font-semibold text-sm uppercase tracking-wider">Portfólio Selecionado</span>
                 <h2 class="text-3xl font-bold text-navy-900 mt-1">Nossos Apartamentos</h2>
+                <p class="text-xs text-slate-500 mt-1">Os imóveis abaixo são exemplos de demonstração.</p>
             </div>
             
             <div class="flex flex-wrap items-center gap-3">
@@ -271,10 +253,6 @@
             </div>
             <div class="relative">
                 <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800" alt="Apartment interior" class="rounded-2xl shadow-2xl object-cover w-full h-[400px]">
-                <div class="absolute -bottom-6 -left-6 bg-navy-900 text-white p-6 rounded-2xl shadow-xl hidden sm:block border border-slate-800">
-                    <div class="text-2xl font-bold text-gold-500">+10 Anos</div>
-                    <div class="text-xs text-slate-300">Transformando o mercado imobiliário</div>
-                </div>
             </div>
         </div>
     </section>
@@ -404,6 +382,11 @@
                     <textarea id="prop-desc" required rows="3" placeholder="Descreva os diferenciais, acabamentos e comodidades do apartamento..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500"></textarea>
                 </div>
 
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input type="text" id="prop-owner" required maxlength="100" placeholder="Seu nome *" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
+                    <input type="tel" id="prop-phone" required maxlength="30" placeholder="Seu WhatsApp *" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
+                </div>
+
                 <!-- Plano de Inscrição -->
                 <div>
                     <label class="block text-xs font-semibold uppercase text-slate-700 mb-2">Plano de Publicação / Inscrição *</label>
@@ -439,7 +422,7 @@
                     <button type="submit" class="w-full bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-600 hover:to-amber-700 text-white font-semibold py-3 px-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
                         <i class="fa-solid fa-qrcode"></i> Avançar para Pagamento Pix
                     </button>
-                    <p class="text-[11px] text-center text-slate-400 mt-2">Ambiente seguro com criptografia SSL e aprovação instantânea.</p>
+                    <p class="text-[11px] text-center text-slate-400 mt-2">Seu anúncio é publicado depois que o pagamento for conferido.</p>
                 </div>
             </form>
         </div>
@@ -460,13 +443,7 @@
             <h3 class="text-2xl font-bold text-navy-900 mt-1">Finalize sua Publicação</h3>
             <p class="text-xs text-slate-500 mt-1">Realize o pagamento da taxa de <strong id="pix-amount-display" class="text-slate-800">R$ 15,00</strong> para publicar seu imóvel no catálogo.</p>
 
-            <!-- QR Code Box -->
-            <div class="my-6 p-4 bg-slate-50 rounded-2xl border border-slate-200 inline-block">
-                <img id="pix-qrcode" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=44542760804" alt="QR Code Pix" class="w-48 h-48 mx-auto rounded-lg shadow-sm border border-slate-100">
-                <div class="mt-2 flex items-center justify-center gap-1.5 text-[11px] text-slate-500 font-medium">
-                    <i class="fa-solid fa-qrcode text-emerald-600"></i> Escaneie com o app do seu banco
-                </div>
-            </div>
+            <div class="my-4"></div>
 
             <!-- Chave Pix / Copia e Cola -->
             <div class="space-y-2 text-left">
@@ -495,7 +472,7 @@
     <script>
         // Helper function to calculate average rating
         function getAvgRating(apt) {
-            if (!apt.reviews || apt.reviews.length === 0) return 4.5;
+            if (!apt.reviews || apt.reviews.length === 0) return 0;
             const sum = apt.reviews.reduce((acc, r) => acc + r.rating, 0);
             return sum / apt.reviews.length;
         }
@@ -516,11 +493,7 @@
                 condo: "R$ 2.400 /mês",
                 iptu: "R$ 8.500 /ano",
                 amenities: ["Piscina Privativa", "Terraço Gourmet", "Ar Condicionado", "Portaria 24h", "Academia", "3 Vagas"],
-                reviews: [
-                    { name: "Carlos Eduardo", rating: 5, date: "15/10/2025", comment: "Imóvel sensacional! A vista do terraço gourmet no pôr do sol é incomparável." },
-                    { name: "Mariana Silva", rating: 4, date: "02/11/2025", comment: "Apartamento lindo e bem localizado. O condomínio é um pouco elevado, mas a infraestrutura justifica." },
-                    { name: "Lucas Prado", rating: 4, date: "12/01/2026", comment: "Excelente espaço nas suítes. Apenas a vaga da garagem exige uma manobra a mais." }
-                ]
+                reviews: []
             },
             {
                 id: 35,
@@ -536,10 +509,7 @@
                 condo: "R$ 1.100 /mês",
                 iptu: "R$ 3.200 /ano",
                 amenities: ["Sacada Gourmet", "Hidromassagem", "Portaria 24h", "2 Vagas Garagem"],
-                reviews: [
-                    { name: "Fernanda Lima", rating: 5, date: "20/01/2026", comment: "Batel é meu bairro preferido. Planta fantástica e suíte master ampla." },
-                    { name: "Gustavo Nogueira", rating: 4, date: "08/02/2026", comment: "Acabamento de primeira linha. Sacada gourmet super agradável." }
-                ]
+                reviews: []
             },
             {
                 id: 36,
@@ -555,10 +525,7 @@
                 condo: "R$ 950 /mês",
                 iptu: "R$ 2.900 /ano",
                 amenities: ["Vista Parque", "Piscina Aquecida", "Churrasqueira", "2 Vagas"],
-                reviews: [
-                    { name: "Roberto Mendes", rating: 4, date: "05/02/2026", comment: "Ótima iluminação solar de manhã. Muito perto do parque!" },
-                    { name: "Vanessa Camargo", rating: 3, date: "14/02/2026", comment: "O apartamento é muito bom, mas o trânsito no entorno em horários de pico exige paciência." }
-                ]
+                reviews: []
             },
             {
                 id: 2,
@@ -574,10 +541,7 @@
                 condo: "R$ 850 /mês",
                 iptu: "R$ 220 /mês",
                 amenities: ["Mobiliado", "Varanda Envidraçada", "Piscina no Condomínio", "Pet Friendly", "1 Vaga", "Elevador Social"],
-                reviews: [
-                    { name: "Juliana Costa", rating: 5, date: "12/02/2026", comment: "Morar aqui é excelente, localização maravilhosa pertinho do metrô!" },
-                    { name: "Renato Diniz", rating: 4, date: "28/01/2026", comment: "Mobiliário moderno e bem mantido. Prédio com ótima academia." }
-                ]
+                reviews: []
             },
             {
                 id: 3,
@@ -593,10 +557,7 @@
                 condo: "R$ 1.600 /mês",
                 iptu: "R$ 4.200 /ano",
                 amenities: ["Vista para o Mar", "Armários Embutidos", "Portaria 24h", "Salão de Festas", "2 Vagas"],
-                reviews: [
-                    { name: "Thiago Rocha", rating: 5, date: "18/01/2026", comment: "Vista linda e ventilado demais. Ótima infraestrutura." },
-                    { name: "Beatriz Alves", rating: 4, date: "01/02/2026", comment: "Edifício tradicional muito bem conservado. Quartos amplos." }
-                ]
+                reviews: []
             },
             {
                 id: 4,
@@ -612,10 +573,7 @@
                 condo: "R$ 480 /mês",
                 iptu: "R$ 110 /mês",
                 amenities: ["Internet Inclusa", "Coworking no Prédio", "Lavanderia Coletiva", "Bicicletário", "Rooftop"],
-                reviews: [
-                    { name: "Marcelo Faria", rating: 4, date: "10/02/2026", comment: "Prático e funcional para quem trabalha de home office. O coworking no prédio ajuda muito." },
-                    { name: "Camila Paes", rating: 3, date: "22/01/2026", comment: "O espaço é ótimo, mas por ser studio é ideal para no máximo 1 pessoa." }
-                ]
+                reviews: []
             },
             {
                 id: 5,
@@ -631,10 +589,7 @@
                 condo: "R$ 2.100 /mês",
                 iptu: "R$ 5.800 /ano",
                 amenities: ["Frente ao Mar", "Churrasqueira na Sacada", "Piscina Aquecida", "Quadra de Tênis", "3 Vagas"],
-                reviews: [
-                    { name: "Eduardo Siqueira", rating: 5, date: "04/01/2026", comment: "Qualidade de vida pura. Vista de tirar o fôlego da Beira-Mar." },
-                    { name: "Patrícia Moura", rating: 4, date: "19/02/2026", comment: "Condomínio clube espetacular, áreas de lazer impecáveis." }
-                ]
+                reviews: []
             },
             {
                 id: 6,
@@ -650,10 +605,7 @@
                 condo: "R$ 720 /mês",
                 iptu: "R$ 180 /mês",
                 amenities: ["Pé-Direito Duplo", "Próximo ao Parque", "Academia Completa", "Segurança 24h", "1 Vaga"],
-                reviews: [
-                    { name: "Sofia Ribeiro", rating: 5, date: "11/02/2026", comment: "Iluminação natural impecável! Fica super perto do Ibirapuera." },
-                    { name: "André Luiz", rating: 4, date: "03/01/2026", comment: "Projeto arquitetônico moderno e funcional." }
-                ]
+                reviews: []
             },
             {
                 id: 7,
@@ -669,10 +621,7 @@
                 condo: "R$ 1.400 /mês",
                 iptu: "R$ 4.500 /ano",
                 amenities: ["Varanda Gourmet", "Piscina Aquecida", "Playground", "2 Vagas Livres", "Portaria 24h"],
-                reviews: [
-                    { name: "Gabriel Toledo", rating: 5, date: "29/01/2026", comment: "Moema Pássaros dispensa comentários. Dá para fazer tudo a pé." },
-                    { name: "Juliana Peixoto", rating: 4, date: "15/02/2026", comment: "Varanda gourmet muito aconchegante para receber amigos." }
-                ]
+                reviews: []
             },
             {
                 id: 8,
@@ -688,10 +637,7 @@
                 condo: "R$ 950 /mês",
                 iptu: "R$ 310 /mês",
                 amenities: ["Mobiliado", "Quadra da Praia", "Portaria 24h", "Ar Condicionado Split"],
-                reviews: [
-                    { name: "Bruna Xavier", rating: 5, date: "09/02/2026", comment: "Localização perfeita a poucos passos do posto 9 em Ipanema!" },
-                    { name: "Rodrigo Brandão", rating: 4, date: "17/01/2026", comment: "Studio estiloso e muito confortável para estadias médias/longas." }
-                ]
+                reviews: []
             },
             {
                 id: 9,
@@ -707,10 +653,7 @@
                 condo: "R$ 3.800 /mês",
                 iptu: "R$ 12.000 /ano",
                 amenities: ["Jacuzzi Privativa", "Churrasqueira", "4 Vagas", "Depósito Privativo", "Segurança VIP"],
-                reviews: [
-                    { name: "Henrique Fontes", rating: 5, date: "25/01/2026", comment: "Uma joia no Jardim Europa. O terraço é o grande diferencial." },
-                    { name: "Tatiane Rezende", rating: 4, date: "06/02/2026", comment: "Privacidade absoluta e acabamento impecável em cada metro quadrado." }
-                ]
+                reviews: []
             },
             {
                 id: 10,
@@ -726,10 +669,7 @@
                 condo: "R$ 680 /mês",
                 iptu: "R$ 190 /mês",
                 amenities: ["Condomínio Clube", "Quadra Poliesportiva", "Sacada com Churrasqueira", "Piscina Coberta"],
-                reviews: [
-                    { name: "Felipe Castilho", rating: 4, date: "14/01/2026", comment: "Excelente infraestrutura no prédio. Sacada com churrasqueira fantástica." },
-                    { name: "Eliane Viana", rating: 3, date: "02/02/2026", comment: "Muito bom o apartamento, apenas os elevadores demoram um pouco nos horários de pico." }
-                ]
+                reviews: []
             },
             {
                 id: 11,
@@ -745,10 +685,7 @@
                 condo: "R$ 1.800 /mês",
                 iptu: "R$ 3.900 /ano",
                 amenities: ["Ônibus do Condomínio", "Academia", "Sauna", "Balsa para a Praia", "2 Vagas"],
-                reviews: [
-                    { name: "Luciana Fragoso", rating: 4, date: "18/02/2026", comment: "Serviço de balsa para a praia facilita muito a rotina dos finais de semana." },
-                    { name: "Marcos Vinicius", rating: 4, date: "30/01/2026", comment: "Condomínio muito completo e seguro para a família." }
-                ]
+                reviews: []
             },
             {
                 id: 12,
@@ -764,10 +701,7 @@
                 condo: "R$ 1.100 /mês",
                 iptu: "R$ 350 /mês",
                 amenities: ["Automação Residencial", "Fechadura Eletrônica", "Mobiliado", "Piscina com Raia"],
-                reviews: [
-                    { name: "Alexandre Borges", rating: 5, date: "10/01/2026", comment: "Design arrojado e moderno. Automação funciona perfeitamente." },
-                    { name: "Carla Esteves", rating: 4, date: "27/01/2026", comment: "Localização imbatível no Itaim. Ótima piscina com raia." }
-                ]
+                reviews: []
             },
             {
                 id: 13,
@@ -783,10 +717,7 @@
                 condo: "R$ 790 /mês",
                 iptu: "R$ 2.800 /ano",
                 amenities: ["Salão de Festas", "Elevador", "2 Vagas Paralelas", "Portaria Virtual"],
-                reviews: [
-                    { name: "Diego Sampaio", rating: 4, date: "15/01/2026", comment: "Aconchegante e pertinho dos melhores restaurantes da Savassi." },
-                    { name: "Helena Guimarães", rating: 4, date: "09/02/2026", comment: "Vagas paralelas na garagem são um alívio enorme." }
-                ]
+                reviews: []
             },
             {
                 id: 14,
@@ -802,10 +733,7 @@
                 condo: "R$ 490 /mês",
                 iptu: "R$ 130 /mês",
                 amenities: ["Mobiliado", "Próximo ao Metrô", "Coworking", "Lavanderia OMO", "Academia"],
-                reviews: [
-                    { name: "Victor Meireles", rating: 4, date: "21/01/2026", comment: "Super conveniente para quem precisa do metrô no dia a dia." },
-                    { name: "Sabrina Mello", rating: 3, date: "05/02/2026", comment: "Confortável para 1 pessoa, mas o espaço de armários poderia ser um pouco maior." }
-                ]
+                reviews: []
             },
             {
                 id: 15,
@@ -821,10 +749,7 @@
                 condo: "R$ 1.200 /mês",
                 iptu: "R$ 4.000 /ano",
                 amenities: ["Frente Mar", "Sacada Gourmet", "Gerador Próprio", "Piscina Infinita", "3 Vagas"],
-                reviews: [
-                    { name: "Cristiano Andrade", rating: 5, date: "12/01/2026", comment: "Verdadeiro sonho de consumo. Acabamento fino e sacada espetacular." },
-                    { name: "Rafaela Paiva", rating: 5, date: "02/02/2026", comment: "Piscina infinita voltada pro mar é perfeita!" }
-                ]
+                reviews: []
             },
             {
                 id: 16,
@@ -840,10 +765,7 @@
                 condo: "R$ 780 /mês",
                 iptu: "R$ 210 /mês",
                 amenities: ["Varanda", "Armários Embutidos", "Piscina", "Salão de Jogos", "1 Vaga Coberta"],
-                reviews: [
-                    { name: "Thiago Matos", rating: 4, date: "16/01/2026", comment: "Rua super arborizada e tranquila em Perdizes. Apartamento muito bom." },
-                    { name: "Renata Godoy", rating: 4, date: "08/02/2026", comment: "Piso em madeira de verdade traz um aconchego ótimo." }
-                ]
+                reviews: []
             },
             {
                 id: 17,
@@ -859,10 +781,7 @@
                 condo: "R$ 3.200 /mês",
                 iptu: "R$ 11.500 /ano",
                 amenities: ["Piscina Privativa", "Terraço", "Vista Morro 2 Irmãos", "Portaria 24h", "2 Vagas"],
-                reviews: [
-                    { name: "Guilherme Siqueira", rating: 5, date: "07/02/2026", comment: "Cobertura única no Leblon. Sensação de morar em uma casa nas alturas." },
-                    { name: "Isabela Franco", rating: 5, date: "19/01/2026", comment: "Privacidade total no terraço com piscina." }
-                ]
+                reviews: []
             },
             {
                 id: 18,
@@ -878,10 +797,7 @@
                 condo: "R$ 410 /mês",
                 iptu: "R$ 95 /mês",
                 amenities: ["Churrasqueira na Sacada", "Fechadura Digital", "Garagem Coberta", "Espaço Pet"],
-                reviews: [
-                    { name: "Daniela Corrêa", rating: 4, date: "13/02/2026", comment: "Churrasqueira a carvão na sacada de um studio é um luxo!" },
-                    { name: "Breno Martins", rating: 4, date: "24/01/2026", comment: "Ótimo custo-benefício no Água Verde." }
-                ]
+                reviews: []
             },
             {
                 id: 19,
@@ -897,10 +813,7 @@
                 condo: "R$ 1.900 /mês",
                 iptu: "R$ 5.100 /ano",
                 amenities: ["Pé-Direito Alto", "Piso de Taco", "Gerador no Prédio", "Vaga Demarcada"],
-                reviews: [
-                    { name: "Otávio Neves", rating: 5, date: "31/01/2026", comment: "Arquitetura clássica com janelões incríveis. Muito charmosa!" },
-                    { name: "Clara Vasconcelos", rating: 4, date: "11/02/2026", comment: "Ambientes super espaçosos e ventilados." }
-                ]
+                reviews: []
             },
             {
                 id: 20,
@@ -916,10 +829,7 @@
                 condo: "R$ 1.300 /mês",
                 iptu: "R$ 290 /mês",
                 amenities: ["Serviço de Arrumação", "Manobrista", "Sauna", "Piscina Aquecida", "Academia complete"],
-                reviews: [
-                    { name: "Fábio Garcia", rating: 4, date: "18/01/2026", comment: "Praticidade total com serviço de camareira diário." },
-                    { name: "Vanessa Lins", rating: 4, date: "04/02/2026", comment: "Ótima estrutura para quem vive na correria da Vila Olímpia." }
-                ]
+                reviews: []
             },
             {
                 id: 21,
@@ -935,10 +845,7 @@
                 condo: "R$ 890 /mês",
                 iptu: "R$ 2.400 /ano",
                 amenities: ["Vista Parque", "Varanda Integrada", "Hidromassagem", "Lazer Completo", "2 Vagas"],
-                reviews: [
-                    { name: "Leandro Fontes", rating: 5, date: "22/01/2026", comment: "A vista para o Parque Flamboyant é o ponto forte do imóvel." },
-                    { name: "Larissa Pires", rating: 4, date: "14/02/2026", comment: "Varanda bem integrada com a sala, espaço de convivência excelente." }
-                ]
+                reviews: []
             },
             {
                 id: 22,
@@ -954,10 +861,7 @@
                 condo: "R$ 620 /mês",
                 iptu: "R$ 170 /mês",
                 amenities: ["Lareira", "Cozinha Americana", "Vaga Garagem", "Portaria Guarita"],
-                reviews: [
-                    { name: "Maurício Klein", rating: 4, date: "09/01/2026", comment: "Lareira aconchegante para os dias frios de Porto Alegre." },
-                    { name: "Carolina Becker", rating: 4, date: "01/02/2026", comment: "Localização agradável perto do Parque Moinhos." }
-                ]
+                reviews: []
             },
             {
                 id: 23,
@@ -973,10 +877,7 @@
                 condo: "R$ 1.500 /mês",
                 iptu: "R$ 4.900 /ano",
                 amenities: ["Elevador Privativo", "Isolamento Acústico", "Piscina Coberta", "Quadra Squash"],
-                reviews: [
-                    { name: "Luciano Ramos", rating: 5, date: "15/02/2026", comment: "Isolamento acústico realmente cumpre o que promete. Silêncio absoluto." },
-                    { name: "Viviane Prado", rating: 4, date: "20/01/2026", comment: "Elevador com hall privativo dá uma exclusividade incrível." }
-                ]
+                reviews: []
             },
             {
                 id: 24,
@@ -992,10 +893,7 @@
                 condo: "R$ 540 /mês",
                 iptu: "R$ 140 /mês",
                 amenities: ["Próximo à Praia", "Portaria 24h", "Garagem Coberta", "Armários Embutidos"],
-                reviews: [
-                    { name: "Caio Junqueira", rating: 4, date: "03/02/2026", comment: "Localização estratégica no Gonzaga. Dá para fazer tudo sem carro." },
-                    { name: "Aline Barreto", rating: 3, date: "17/01/2026", comment: "Prédio um pouco antigo, mas o apartamento interno está bem reformado." }
-                ]
+                reviews: []
             },
             {
                 id: 25,
@@ -1011,10 +909,7 @@
                 condo: "R$ 1.700 /mês",
                 iptu: "R$ 5.400 /ano",
                 amenities: ["Quintal Privativo", "Garden", "Churrasqueira", "Pet Friendly", "2 Vagas"],
-                reviews: [
-                    { name: "Flávia Toledo", rating: 5, date: "11/01/2026", comment: "Perfeito para quem tem cachorros! O jardim privativo é o máximo." },
-                    { name: "Gabriel Nery", rating: 4, date: "05/02/2026", comment: "Atmosfera de casa com a segurança de um prédio." }
-                ]
+                reviews: []
             },
             {
                 id: 26,
@@ -1030,10 +925,7 @@
                 condo: "R$ 380 /mês",
                 iptu: "R$ 85 /mês",
                 amenities: ["Academia Rooftop", "Bicicletário", "Lavanderia Coletiva", "Portaria Remota"],
-                reviews: [
-                    { name: "Lucas Aguiar", rating: 4, date: "12/02/2026", comment: "Ótimo para estudantes ou quem trabalha nos órgãos públicos perto do Centro Cívico." },
-                    { name: "Natália Resende", rating: 3, date: "29/01/2026", comment: "Prático e limpo. Poderia ter uma vaga de garagem coberta." }
-                ]
+                reviews: []
             },
             {
                 id: 27,
@@ -1049,10 +941,7 @@
                 condo: "R$ 2.600 /mês",
                 iptu: "R$ 7.200 /ano",
                 amenities: ["4 Suítes", "Quadra de Tênis", "Piscina Aquecida", "4 Vagas", "Portaria Blindada"],
-                reviews: [
-                    { name: "Jorge Bahia", rating: 5, date: "02/01/2026", comment: "Imóvel espetacular no Horto. Quatro suítes muito amplas." },
-                    { name: "Cláudia Pitangui", rating: 5, date: "18/02/2026", comment: "Segurança de alto nível e área verde preservada." }
-                ]
+                reviews: []
             },
             {
                 id: 28,
@@ -1068,10 +957,7 @@
                 condo: "R$ 1.800 /mês",
                 iptu: "R$ 480 /mês",
                 amenities: ["Mobiliado Premium", "Vista Mar", "Piscina no Condomínio", "2 Vagas Garagem"],
-                reviews: [
-                    { name: "Sérgio Abreu", rating: 5, date: "14/01/2026", comment: "Jurerê dispensa comentários. Apartamento impecável e super luxuoso." },
-                    { name: "Camilla Ferraz", rating: 4, date: "08/02/2026", comment: "Mobiliário elegante e vista privilegiada." }
-                ]
+                reviews: []
             },
             {
                 id: 29,
@@ -1087,10 +973,7 @@
                 condo: "R$ 750 /mês",
                 iptu: "R$ 2.300 /ano",
                 amenities: ["Varanda Gourmet", "Próximo à Braz Leme", "Academia", "2 Vagas Garagem"],
-                reviews: [
-                    { name: "Fabiano Conti", rating: 4, date: "26/01/2026", comment: "Planta muito bem aproveitada e ótima localização na Zona Norte." },
-                    { name: "Érika Muniz", rating: 4, date: "10/02/2026", comment: "Armários planejados de boa qualidade nos quartos." }
-                ]
+                reviews: []
             },
             {
                 id: 30,
@@ -1106,10 +989,7 @@
                 condo: "R$ 510 /mês",
                 iptu: "R$ 140 /mês",
                 amenities: ["Mobiliado", "Lazer Cobertura", "Portaria 24h", "1 Vaga"],
-                reviews: [
-                    { name: "Pedro Henrique", rating: 4, date: "19/01/2026", comment: "Bairro muito seguro e agradável para caminhadas. Studio bem decorado." },
-                    { name: "Lívia Drumond", rating: 3, date: "07/02/2026", comment: "Decoração linda! Só faltou um espaço um pouco maior na cozinha." }
-                ]
+                reviews: []
             },
             {
                 id: 31,
@@ -1125,10 +1005,7 @@
                 condo: "R$ 1.950 /mês",
                 iptu: "R$ 6.200 /ano",
                 amenities: ["Arquitetura Assinada", "Walk-in Closet", "Piscina Raia 25m", "3 Vagas"],
-                reviews: [
-                    { name: "Matheus Arantes", rating: 5, date: "03/02/2026", comment: "Arquitetura fantástica. Suíte master dos sonhos." },
-                    { name: "Giovanna Rossi", rating: 4, date: "16/01/2026", comment: "Piscina com raia de 25 metros sensacional para treinar." }
-                ]
+                reviews: []
             },
             {
                 id: 32,
@@ -1144,10 +1021,7 @@
                 condo: "R$ 690 /mês",
                 iptu: "R$ 210 /mês",
                 amenities: ["Vista Cristo Redentor", "Próximo Metrô", "Varanda", "Mobiliado"],
-                reviews: [
-                    { name: "Bernardo Falcão", rating: 5, date: "23/01/2026", comment: "Tomar um café na varanda vendo o Cristo Redentor não tem preço." },
-                    { name: "Camila Nogueira", rating: 4, date: "11/02/2026", comment: "Muito perto do metrô de Botafogo e dos bares descolados." }
-                ]
+                reviews: []
             },
             {
                 id: 33,
@@ -1163,10 +1037,7 @@
                 condo: "R$ 980 /mês",
                 iptu: "R$ 2.900 /ano",
                 amenities: ["Sol da Manhã", "Portaria 24h", "Salão de Festas", "2 Vagas Soltas"],
-                reviews: [
-                    { name: "Antônio Cerqueira", rating: 4, date: "30/01/2026", comment: "Bairro nobre e tradicional. Apartamento bem arejado." },
-                    { name: "Mariela Castro", rating: 4, date: "08/02/2026", comment: "Vagas soltas facilitam demais a rotina." }
-                ]
+                reviews: []
             },
             {
                 id: 34,
@@ -1182,14 +1053,42 @@
                 condo: "R$ 1.100 /mês",
                 iptu: "R$ 3.600 /ano",
                 amenities: ["Vista Panorâmica Mar", "Varanda Integrada", "Piscina", "2 Vagas"],
-                reviews: [
-                    { name: "Robson Cavalcanti", rating: 5, date: "17/01/2026", comment: "Vista definitiva para a orla de Boa Viagem. Espetacular." },
-                    { name: "Tânia Vasconcelos", rating: 4, date: "02/02/2026", comment: "Brisa constante do mar deixa o apartamento muito fresco." }
-                ]
+                reviews: []
             }
         ];
 
         let currentFilter = 'all';
+
+        // ===== SUPABASE =====
+        const SUPABASE_URL = 'https://qynyhlhwzvhobsiwexkp.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_OaH-LhoyNzbmlgexcF7YYw_ZZRLaPmZ';
+
+        async function salvar(tabela, dados) {
+            try {
+                const resposta = await fetch(`${SUPABASE_URL}/rest/v1/${tabela}`, {
+                    method: 'POST',
+                    headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+                    body: JSON.stringify(dados)
+                });
+                if (!resposta.ok) throw new Error(await resposta.text());
+                return true;
+            } catch (erro) {
+                console.error(erro);
+                showToast('Não foi possível enviar. Tente novamente.');
+                return false;
+            }
+        }
+
+        async function registrarInteresse(imovel) {
+            const nome = prompt('Seu nome:');
+            if (!nome) return;
+            const telefone = prompt('Seu WhatsApp:');
+            if (!telefone) return;
+            const apt = apartments.find(a => a.id === imovel);
+            if (await salvar('interesses', { nome, telefone, imovel: apt.title })) {
+                showToast('Interesse registrado!');
+            }
+        }
 
         function handleSearch() {
             const intent = document.getElementById('search-intent').value;
@@ -1280,7 +1179,7 @@
 
                 const badgeBg = isRent ? 'bg-amber-500 text-white' : 'bg-navy-900 text-gold-500';
                 const badgeText = isRent ? 'ALUGAR' : 'COMPRAR';
-                const avgRating = getAvgRating(apt).toFixed(1);
+                const avgRating = apt.reviews.length ? getAvgRating(apt).toFixed(1) : 'Novo';
 
                 const card = document.createElement('div');
                 card.className = "bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 border border-slate-100 flex flex-col group";
@@ -1332,12 +1231,7 @@
             const apt = apartments.find(a => a.id === id);
             if (!apt) return;
 
-            // Garantir que exista lista de avaliações
-            if (!apt.reviews) {
-                apt.reviews = [
-                    { name: "Cliente Verificado", rating: 5, date: "Há poucos dias", comment: "Excelente localização e estrutura impecável!" }
-                ];
-            }
+            if (!apt.reviews) apt.reviews = [];
 
             const modal = document.getElementById('detail-modal');
             const content = document.getElementById('detail-modal-content');
@@ -1352,7 +1246,7 @@
                 : '';
 
             // Média de Avaliações
-            const avgRating = (apt.reviews.reduce((acc, r) => acc + r.rating, 0) / apt.reviews.length).toFixed(1);
+            const avgRating = apt.reviews.length ? getAvgRating(apt).toFixed(1) : 'Novo';
 
             // Renderizar Lista de Avaliações
             const reviewsHTML = apt.reviews.map(r => `
@@ -1474,7 +1368,7 @@
                             IPTU estimado: <strong class="text-slate-600">${apt.iptu || 'Sob consulta'}</strong>
                         </div>
                         <div class="flex gap-3 w-full sm:w-auto">
-                            <button onclick="showToast('Interesse registrado! Nosso corretor entrará em contato.')" class="flex-1 sm:flex-none bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3 rounded-xl text-sm transition-all flex items-center justify-center gap-2 shadow-md">
+                            <button onclick="registrarInteresse(${apt.id})" class="flex-1 sm:flex-none bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3 rounded-xl text-sm transition-all flex items-center justify-center gap-2 shadow-md">
                                 <i class="fa-brands fa-whatsapp"></i> Tenho Interesse
                             </button>
                         </div>
@@ -1490,24 +1384,19 @@
             }, 10);
         }
 
-        function submitReview(e, aptId) {
+        async function submitReview(e, aptId) {
             e.preventDefault();
-            const name = document.getElementById('review-user-name').value.trim();
-            const rating = parseInt(document.getElementById('review-user-rating').value);
-            const comment = document.getElementById('review-user-comment').value.trim();
-
+            const form = e.target;
             const apt = apartments.find(a => a.id === aptId);
-            if (apt) {
-                if (!apt.reviews) apt.reviews = [];
-                apt.reviews.unshift({
-                    name: name || "Anônimo",
-                    rating: rating,
-                    date: "Hoje",
-                    comment: comment
-                });
-
-                showToast("Sua avaliação foi enviada com sucesso!");
-                openDetailModal(aptId); // Reabre o modal atualizado
+            const ok = await salvar('avaliacoes', {
+                imovel: apt.title,
+                nome: document.getElementById('review-user-name').value.trim(),
+                nota: parseInt(document.getElementById('review-user-rating').value),
+                comentario: document.getElementById('review-user-comment').value.trim()
+            });
+            if (ok) {
+                form.reset();
+                showToast('Avaliação enviada para análise!');
             }
         }
 
@@ -1552,19 +1441,11 @@
             const selectedPlan = document.querySelector('input[name="plan"]:checked')?.value || '15';
 
             pendingProperty = {
-                id: Date.now(),
-                title,
-                intent,
-                price,
-                location,
-                rooms,
-                baths,
-                area,
-                image,
-                description,
-                condo: "R$ 650 /mês",
-                iptu: "R$ 1.200 /ano",
-                amenities: ["Novo Anúncio", "Portaria 24h", "Varanda"]
+                titulo: title, finalidade: intent, preco: price, localizacao: location,
+                quartos: rooms, banheiros: baths, area, foto: image, descricao: description,
+                plano: parseInt(selectedPlan),
+                nome: document.getElementById('prop-owner').value,
+                telefone: document.getElementById('prop-phone').value
             };
 
             closeRegisterModal();
@@ -1606,21 +1487,17 @@
             showToast("Chave Pix copiada com sucesso!");
         }
 
-        function confirmPixPayment() {
-            if (pendingProperty) {
-                apartments.unshift(pendingProperty);
-                pendingProperty = null;
-                applySortAndFilter();
-                document.getElementById('property-form').reset();
+        async function confirmPixPayment() {
+            if (!pendingProperty) return;
+            const dados = pendingProperty;
+            pendingProperty = null;
+            if (!await salvar('anuncios', dados)) {
+                pendingProperty = dados;
+                return;
             }
-
+            document.getElementById('property-form').reset();
             closePixModal();
-            showToast("Pagamento Pix confirmado! Seu imóvel foi publicado com sucesso.");
-            
-            const catalogElem = document.getElementById('catalogo');
-            if (catalogElem) {
-                catalogElem.scrollIntoView({ behavior: 'smooth' });
-            }
+            showToast('Anúncio recebido! Vamos conferir o pagamento antes de publicar.');
         }
 
         function toggleMobileMenu() {
@@ -1628,10 +1505,14 @@
             menu.classList.toggle('hidden');
         }
 
-        function handleNewsletter(e) {
+        async function handleNewsletter(e) {
             e.preventDefault();
-            showToast('Obrigado! E-mail cadastrado com sucesso na nossa newsletter.');
-            e.target.reset();
+            const form = e.target;
+            const email = form.querySelector('input').value;
+            if (await salvar('newsletter', { email })) {
+                showToast('E-mail cadastrado!');
+                form.reset();
+            }
         }
 
         function showToast(message) {
