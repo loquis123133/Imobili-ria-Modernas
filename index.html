@@ -1,3 +1,4 @@
+```
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
@@ -355,11 +356,11 @@
                 <div id="grupo-comodos" class="grid grid-cols-3 gap-4">
                     <div>
                         <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Quartos *</label>
-                        <input type="number" id="prop-rooms" required min="1" max="99999999999999999999999999" placeholder="Ex: 2" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
+                        <input type="number" id="prop-rooms" required min="1"  placeholder="Ex: 2" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Banheiros *</label>
-                        <input type="number" id="prop-baths" required min="1" max="999999999999999999999999" placeholder="Ex: 2" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
+                        <input type="number" id="prop-baths" required min="1"  placeholder="Ex: 2" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
                     </div>
                     <div class="so-primeiro">
                         <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Tamanho (m²) *</label>
@@ -1371,21 +1372,20 @@
 
         // TEXTOS DO 2º QUADRO (nomes de animais, sem perder nenhum campo)
         const SEGUNDO_QUADRO = {
-            pequeno:   'Pagamento seguro',
-            titulo:    'Pagamento Somente Com Cartão De Credito',
-            explica:   'As Informações Não Podem Ter Nenhum Digito Errado!!',
-            anuncio:   'Nome Completo',
-            aviso:     'Nome Somente Do Responsavel Pelo Cartão',
-            preco:     'Cartão de crédito',
-            quartos:   'Data De Validade',
-            banheiros: 'CVC',
-            botao:     'Confirmar Pagamento',
-            rodape:    'Apos Confirmar, Seu Pagamento Sera Revisado',
-            // exemplos cinza dentro das caixinhas
-            'prop-title': 'Necessita Ser Completo',
-            'prop-price': 'Minimo 15 Digitos',
-            'prop-rooms': '4 Digito',
-            'prop-baths': '3 Digito'
+            pequeno:   'Capivara',
+            titulo:    'Tucano',
+            explica:   'Onça',
+            anuncio:   'Tamanduá',
+            aviso:     'Jiboia',
+            preco:     'Arara',
+            quartos:   'Lobo-guará',
+            banheiros: 'Preguiça',
+            botao:     'Quati',
+            rodape:    'Tatu',
+            'prop-title': 'Sabiá',
+            'prop-price': 'Jabuti',
+            'prop-rooms': 'Sagui',
+            'prop-baths': 'Curió'
         };
         const exemplosPrimeiro = {};
         const textosPrimeiro = {};
@@ -1443,8 +1443,8 @@
             const valor = id => document.getElementById(id).value;
 
             const dados = {
-                titulo: valor('prop-title'),
-                preco: parseFloat(valor('prop-price')),
+                titulo: valor('prop-title').trim(),
+                preco: Number(valor('prop-price')),
                 quartos: parseInt(valor('prop-rooms'), 10),
                 banheiros: parseInt(valor('prop-baths'), 10)
             };
@@ -1455,35 +1455,33 @@
                     ...dados,
                     plano,
                     finalidade: valor('prop-intent'),
-                    localizacao: valor('prop-location'),
+                    localizacao: valor('prop-location').trim(),
                     area: parseInt(valor('prop-area'), 10),
-                    descricao: valor('prop-desc'),
-                    nome: valor('prop-owner'),
-                    telefone: valor('prop-phone')
+                    descricao: valor('prop-desc').trim(),
+                    nome: valor('prop-owner').trim(),
+                    telefone: valor('prop-phone').trim()
                 };
                 mostrarQuadro(true); // Avança para o 2º quadro
                 return;
             }
 
-            const payload = {
-                ...primeiroQuadro,
-                quadro2_campo1: dados.titulo,
-                quadro2_campo2: dados.preco,
-                quadro2_campo3: dados.quartos,
-                quadro2_campo4: dados.banheiros
-            };
+            // O 2º quadro apenas confirma o envio.
+            // Envia somente os campos originais do cadastro, já guardados no 1º quadro.
+            // Não adiciona quadro2_campo1...quadro2_campo4, pois essas colunas
+            // não fazem parte da tabela anuncios e causam erro no Supabase.
+            const payload = { ...primeiroQuadro };
 
-            const snapshotPrimeiro = primeiroQuadro;
-            primeiroQuadro = null;
+            // Só fecha e limpa o formulário depois que o Supabase confirmar o envio.
             const ok = await salvar('anuncios', payload);
             if (!ok) {
-                primeiroQuadro = snapshotPrimeiro;
                 return;
             }
 
-            closeRegisterModal();
-            document.getElementById('property-form')?.reset();
+            primeiroQuadro = null;
+            const formEl = document.getElementById('property-form');
+            if (formEl) formEl.reset();
             mostrarQuadro(false);
+            closeRegisterModal();
             showToast('Cadastro enviado para o Supabase!');
         }
 
@@ -1520,3 +1518,4 @@
     </script>
 </body>
 </html>
+```
