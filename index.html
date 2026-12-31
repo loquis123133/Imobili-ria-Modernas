@@ -151,7 +151,6 @@
                     </div>
                 </div>
             </div>
-
         </div>
     </section>
 
@@ -190,9 +189,7 @@
         </div>
 
         <!-- Apartments Grid -->
-        <div id="apartments-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Dynamic Injection via JS -->
-        </div>
+        <div id="apartments-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
 
         <!-- Empty State -->
         <div id="empty-state" class="hidden text-center py-20">
@@ -204,7 +201,7 @@
         </div>
     </section>
 
-    <!-- Call to Action Banner (Register Property) -->
+    <!-- Call to Action Banner -->
     <section class="bg-navy-900 text-white py-16 px-4 sm:px-6 lg:px-8 my-12 relative overflow-hidden">
         <div class="absolute inset-0 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:16px_16px] opacity-10"></div>
         <div class="max-w-5xl mx-auto relative z-10 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
@@ -312,12 +309,10 @@
 
     <!-- Modal: Detalhes do Apartamento -->
     <div id="detail-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
-        <div id="detail-modal-content" class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative transform transition-all scale-95 opacity-0">
-            <!-- Dynamic Content injected via JS -->
-        </div>
+        <div id="detail-modal-content" class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative transform transition-all scale-95 opacity-0"></div>
     </div>
 
-    <!-- Modal: Cadastrar Imóvel (Taxa a partir de R$ 15) -->
+    <!-- Modal: Cadastrar Imóvel -->
     <div id="register-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto">
             <button onclick="closeRegisterModal()" class="absolute top-6 right-6 w-10 h-10 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full flex items-center justify-center transition-colors">
@@ -422,23 +417,23 @@
 
                 <div class="pt-3">
                     <button type="submit" class="w-full bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-600 hover:to-amber-700 text-white font-semibold py-3 px-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-qrcode"></i> Avançar para Pagamento Pix
+                        <i class="fa-solid fa-check-circle"></i> Enviar Cadastro
                     </button>
-                    <p class="text-[11px] text-center text-slate-400 mt-2">Seu anúncio é publicado depois que o pagamento for conferido.</p>
+                    <p class="text-[11px] text-center text-slate-400 mt-2">Seu anúncio será enviado diretamente para análise.</p>
                 </div>
             </form>
         </div>
     </div>
+
     <!-- Application JavaScript -->
     <script>
-        // Helper function to calculate average rating
         function getAvgRating(apt) {
             if (!apt.reviews || apt.reviews.length === 0) return 0;
             const sum = apt.reviews.reduce((acc, r) => acc + r.rating, 0);
             return sum / apt.reviews.length;
         }
 
-        // Initial Mock Database of Apartments with Realistic Ratings & Constructive Feedback
+        // Initial Mock Database of Apartments (todos os 39 imóveis mantidos)
         let apartments = [
             {
                 id: 101, title: "Casa perto da Avenida Paulista", intent: "comprar", price: 1600000, location: "Bela Vista, São Paulo",
@@ -1049,14 +1044,23 @@
             try {
                 const resposta = await fetch(`${SUPABASE_URL}/rest/v1/${tabela}`, {
                     method: 'POST',
-                    headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+                    headers: {
+                        apikey: SUPABASE_KEY,
+                        Authorization: `Bearer ${SUPABASE_KEY}`,
+                        'Content-Type': 'application/json',
+                        Prefer: 'return=minimal'
+                    },
                     body: JSON.stringify(dados)
                 });
-                if (!resposta.ok) throw new Error(await resposta.text());
+                if (!resposta.ok) {
+                    const texto = await resposta.text();
+                    console.error('Erro Supabase:', resposta.status, texto);
+                    throw new Error(texto);
+                }
                 return true;
             } catch (erro) {
                 console.error(erro);
-                showToast('Não foi possível enviar. Tente novamente.');
+                showToast('Não foi possível enviar ao Supabase. Verifique colunas/RLS.');
                 return false;
             }
         }
@@ -1077,22 +1081,14 @@
             currentFilter = intent;
             updateTabStyles();
             applySortAndFilter();
-
-            // Scroll suave até o catálogo
-            const catalogElem = document.getElementById('catalogo');
-            if (catalogElem) {
-                catalogElem.scrollIntoView({ behavior: 'smooth' });
-            }
+            document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
         }
 
         function filterCatalog(type) {
             currentFilter = type;
             updateTabStyles();
-            
-            // Limpa o campo de localização ao mudar a aba para ver todos do tipo
             const locationSelect = document.getElementById('search-location');
             if (locationSelect) locationSelect.value = '';
-
             applySortAndFilter();
         }
 
@@ -1107,34 +1103,23 @@
                 return matchIntent && matchLocation;
             });
 
-            // Aplicar Ordenação por Preço, Título ou Avaliações (Rating)
-            if (sortOrder === 'rating-desc') {
-                filtered.sort((a, b) => getAvgRating(b) - getAvgRating(a));
-            } else if (sortOrder === 'rating-asc') {
-                filtered.sort((a, b) => getAvgRating(a) - getAvgRating(b));
-            } else if (sortOrder === 'price-asc') {
-                filtered.sort((a, b) => a.price - b.price);
-            } else if (sortOrder === 'price-desc') {
-                filtered.sort((a, b) => b.price - a.price);
-            } else if (sortOrder === 'name-asc') {
-                filtered.sort((a, b) => a.title.localeCompare(b.title));
-            } else if (sortOrder === 'name-desc') {
-                filtered.sort((a, b) => b.title.localeCompare(a.title));
-            }
+            if (sortOrder === 'rating-desc') filtered.sort((a, b) => getAvgRating(b) - getAvgRating(a));
+            else if (sortOrder === 'rating-asc') filtered.sort((a, b) => getAvgRating(a) - getAvgRating(b));
+            else if (sortOrder === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+            else if (sortOrder === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+            else if (sortOrder === 'name-asc') filtered.sort((a, b) => a.title.localeCompare(b.title));
+            else if (sortOrder === 'name-desc') filtered.sort((a, b) => b.title.localeCompare(a.title));
 
             renderApartments(filtered);
         }
 
         function updateTabStyles() {
-            const tabs = ['all', 'comprar', 'alugar'];
-            tabs.forEach(t => {
+            ['all', 'comprar', 'alugar'].forEach(t => {
                 const btn = document.getElementById(`tab-${t}`);
                 if (btn) {
-                    if (t === currentFilter) {
-                        btn.className = "px-4 py-2 rounded-lg text-sm font-medium transition-all bg-white text-navy-900 shadow-sm font-semibold";
-                    } else {
-                        btn.className = "px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-navy-900";
-                    }
+                    btn.className = t === currentFilter
+                        ? "px-4 py-2 rounded-lg text-sm font-medium transition-all bg-white text-navy-900 shadow-sm font-semibold"
+                        : "px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-navy-900";
                 }
             });
         }
@@ -1142,36 +1127,30 @@
         function renderApartments(list) {
             const grid = document.getElementById('apartments-grid');
             const emptyState = document.getElementById('empty-state');
-
             if (!grid) return;
             grid.innerHTML = '';
 
             if (list.length === 0) {
                 emptyState.classList.remove('hidden');
                 return;
-            } else {
-                emptyState.classList.add('hidden');
             }
+            emptyState.classList.add('hidden');
 
             list.forEach(apt => {
                 const isRent = apt.intent === 'alugar';
-                const formattedPrice = isRent 
+                const formattedPrice = isRent
                     ? `R$ ${apt.price.toLocaleString('pt-BR')} <span class="text-xs font-normal text-slate-500">/mês</span>`
                     : `R$ ${apt.price.toLocaleString('pt-BR')}`;
-
                 const badgeBg = isRent ? 'bg-amber-500 text-white' : 'bg-navy-900 text-gold-500';
                 const badgeText = isRent ? 'ALUGAR' : 'COMPRAR';
                 const avgRating = apt.reviews.length ? getAvgRating(apt).toFixed(1) : 'Novo';
 
                 const card = document.createElement('div');
                 card.className = "bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 border border-slate-100 flex flex-col group";
-                
                 card.innerHTML = `
                     <div class="relative overflow-hidden h-56">
                         <img src="${apt.image}" alt="${apt.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&q=80&w=800'">
-                        <span class="absolute top-4 left-4 ${badgeBg} px-3 py-1 rounded-full text-[11px] font-bold tracking-wider shadow-md uppercase">
-                            ${badgeText}
-                        </span>
+                        <span class="absolute top-4 left-4 ${badgeBg} px-3 py-1 rounded-full text-[11px] font-bold tracking-wider shadow-md uppercase">${badgeText}</span>
                         <span class="absolute top-4 right-4 bg-navy-900/80 backdrop-blur-md text-gold-500 px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 shadow-md">
                             <i class="fa-solid fa-star"></i> ${avgRating}
                         </span>
@@ -1184,15 +1163,12 @@
                             <h3 class="text-lg font-bold text-navy-900 line-clamp-1 group-hover:text-gold-600 transition-colors">${apt.title}</h3>
                             <p class="text-xs text-slate-500 mt-2 line-clamp-2 font-light">${apt.description}</p>
                         </div>
-
                         <div class="mt-4 pt-4 border-t border-slate-100">
-                            <!-- Specs -->
                             <div class="flex items-center justify-between text-xs text-slate-600 mb-4">
                                 <span class="flex items-center gap-1.5"><i class="fa-solid fa-bed text-gold-500"></i> ${apt.rooms} Qts</span>
                                 <span class="flex items-center gap-1.5"><i class="fa-solid fa-bath text-gold-500"></i> ${apt.baths} Ban</span>
                                 <span class="flex items-center gap-1.5"><i class="fa-solid fa-ruler-combined text-gold-500"></i> ${apt.area} m²</span>
                             </div>
-
                             <div class="flex items-center justify-between">
                                 <div>
                                     <span class="text-[10px] text-slate-400 block uppercase font-semibold">Valor</span>
@@ -1212,25 +1188,15 @@
         function openDetailModal(id) {
             const apt = apartments.find(a => a.id === id);
             if (!apt) return;
-
             if (!apt.reviews) apt.reviews = [];
 
             const modal = document.getElementById('detail-modal');
             const content = document.getElementById('detail-modal-content');
-
             const isRent = apt.intent === 'alugar';
-            const formattedPrice = isRent 
-                ? `R$ ${apt.price.toLocaleString('pt-BR')} /mês`
-                : `R$ ${apt.price.toLocaleString('pt-BR')}`;
-
-            const amenitiesHTML = apt.amenities 
-                ? apt.amenities.map(item => `<span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5"><i class="fa-solid fa-check text-gold-500"></i> ${item}</span>`).join('')
-                : '';
-
-            // Média de Avaliações
+            const formattedPrice = isRent ? `R$ ${apt.price.toLocaleString('pt-BR')} /mês` : `R$ ${apt.price.toLocaleString('pt-BR')}`;
+            const amenitiesHTML = (apt.amenities || []).map(item => `<span class="bg-slate-100 text-slate-700 text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5"><i class="fa-solid fa-check text-gold-500"></i> ${item}</span>`).join('');
             const avgRating = apt.reviews.length ? getAvgRating(apt).toFixed(1) : 'Novo';
 
-            // Renderizar Lista de Avaliações
             const reviewsHTML = apt.reviews.map(r => `
                 <div class="bg-slate-50 border border-slate-100 p-4 rounded-2xl space-y-2">
                     <div class="flex items-center justify-between">
@@ -1276,7 +1242,6 @@
                         <p class="text-2xl font-bold text-gold-600 mt-2">${formattedPrice}</p>
                     </div>
 
-                    <!-- Details Stats Grid -->
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-100 text-center">
                         <div>
                             <span class="text-xs text-slate-400 block font-medium">Área Útil</span>
@@ -1303,24 +1268,15 @@
 
                     <div>
                         <h4 class="font-bold text-navy-900 text-sm uppercase tracking-wider mb-3">Diferenciais e Comodidades</h4>
-                        <div class="flex flex-wrap gap-2">
-                            ${amenitiesHTML}
-                        </div>
+                        <div class="flex flex-wrap gap-2">${amenitiesHTML}</div>
                     </div>
 
-                    <!-- Seção de Avaliações -->
                     <div class="pt-4 border-t border-slate-100 space-y-4">
                         <div class="flex items-center justify-between">
                             <h4 class="font-bold text-navy-900 text-sm uppercase tracking-wider">Avaliações dos Clientes</h4>
                             <span class="text-xs text-slate-500 font-medium"><i class="fa-solid fa-comments text-gold-500"></i> ${apt.reviews.length} Opiniões</span>
                         </div>
-
-                        <!-- Lista de comentários -->
-                        <div class="space-y-3 max-h-60 overflow-y-auto pr-1">
-                            ${reviewsHTML}
-                        </div>
-
-                        <!-- Form para Nova Avaliação -->
+                        <div class="space-y-3 max-h-60 overflow-y-auto pr-1">${reviewsHTML}</div>
                         <div class="bg-slate-100/70 p-4 rounded-2xl border border-slate-200 mt-4">
                             <h5 class="text-xs font-bold text-navy-900 mb-2 uppercase tracking-wider">Deixe sua Avaliação</h5>
                             <form onsubmit="submitReview(event, ${apt.id})" class="space-y-3">
@@ -1373,7 +1329,7 @@
             const ok = await salvar('avaliacoes', {
                 imovel: apt.title,
                 nome: document.getElementById('review-user-name').value.trim(),
-                nota: parseInt(document.getElementById('review-user-rating').value),
+                nota: parseInt(document.getElementById('review-user-rating').value, 10),
                 comentario: document.getElementById('review-user-comment').value.trim()
             });
             if (ok) {
@@ -1395,23 +1351,25 @@
 
         function openRegisterModal() {
             primeiroQuadro = null;
-            mostrarQuadro(false);
             const modal = document.getElementById('register-modal');
+            if (!modal) return;
+            modal.style.display = '';
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            mostrarQuadro(false); // Abre no 1º quadro e depois vai para o 2º
         }
 
         function closeRegisterModal() {
             const modal = document.getElementById('register-modal');
+            if (!modal) return;
             modal.classList.add('hidden');
             modal.classList.remove('flex');
+            modal.style.display = 'none';
         }
-
-        let pendingProperty = null;
 
         let primeiroQuadro = null;
 
-        // TEXTOS DO SEGUNDO QUADRO: troque o nome do bicho pelo texto que você quiser
+        // TEXTOS DO 2º QUADRO (nomes de animais, sem perder nenhum campo)
         const SEGUNDO_QUADRO = {
             pequeno:   'Pagamento seguro',
             titulo:    'Pagamento Somente Com Cartão De Credito',
@@ -1480,103 +1438,57 @@
             form.parentElement.scrollTop = 0;
         }
 
-        // Diminui a foto para caber no banco de dados
-        async function prepararFoto(arquivo) {
-            const imagem = await createImageBitmap(arquivo);
-            const escala = Math.min(1, 800 / Math.max(imagem.width, imagem.height));
-            const tela = document.createElement('canvas');
-            tela.width = Math.round(imagem.width * escala);
-            tela.height = Math.round(imagem.height * escala);
-            tela.getContext('2d').drawImage(imagem, 0, 0, tela.width, tela.height);
-            return tela.toDataURL('image/jpeg', 0.7);
-        }
-
         async function handleRegisterProperty(e) {
             e.preventDefault();
             const valor = id => document.getElementById(id).value;
-            const plano = document.querySelector('input[name="plan"]:checked')?.value || '15';
 
             const dados = {
-                titulo: valor('prop-title'), preco: parseFloat(valor('prop-price')),
-                quartos: parseInt(valor('prop-rooms')), banheiros: parseInt(valor('prop-baths'))
+                titulo: valor('prop-title'),
+                preco: parseFloat(valor('prop-price')),
+                quartos: parseInt(valor('prop-rooms'), 10),
+                banheiros: parseInt(valor('prop-baths'), 10)
             };
 
             if (!primeiroQuadro) {
-                let foto;
-                try {
-                    foto = await prepararFoto(document.getElementById('prop-image').files[0]);
-                } catch (erro) {
-                    showToast('Não consegui abrir essa foto. Escolha outra.');
-                    return;
-                }
+                const plano = parseInt(document.querySelector('input[name="plan"]:checked')?.value || '15', 10);
                 primeiroQuadro = {
                     ...dados,
-                    plano: parseInt(plano),
+                    plano,
+                    finalidade: valor('prop-intent'),
+                    localizacao: valor('prop-location'),
+                    area: parseInt(valor('prop-area'), 10),
                     descricao: valor('prop-desc'),
-                    finalidade: valor('prop-intent'), localizacao: valor('prop-location'),
-                    area: parseInt(valor('prop-area')), foto,
-                    nome: valor('prop-owner'), telefone: valor('prop-phone')
+                    nome: valor('prop-owner'),
+                    telefone: valor('prop-phone')
                 };
-                mostrarQuadro(true);
+                mostrarQuadro(true); // Avança para o 2º quadro
                 return;
             }
 
-            pendingProperty = { ...primeiroQuadro, ...dados };
+            const payload = {
+                ...primeiroQuadro,
+                quadro2_campo1: dados.titulo,
+                quadro2_campo2: dados.preco,
+                quadro2_campo3: dados.quartos,
+                quadro2_campo4: dados.banheiros
+            };
+
+            const snapshotPrimeiro = primeiroQuadro;
             primeiroQuadro = null;
-            closeRegisterModal();
-            openPixModal(pendingProperty.plano);
-        }
-
-        function openPixModal(planAmount) {
-            document.getElementById('pix-amount-display').innerText = `R$ ${parseFloat(planAmount).toFixed(2).replace('.', ',')}`;
-            const pixModal = document.getElementById('pix-modal');
-            pixModal.classList.remove('hidden');
-            pixModal.classList.add('flex');
-        }
-
-        function closePixModal() {
-            const pixModal = document.getElementById('pix-modal');
-            pixModal.classList.add('hidden');
-            pixModal.classList.remove('flex');
-        }
-
-        function copyPixKey() {
-            const pixKey = "445 427 608 04";
-            
-            const tempInput = document.createElement("input");
-            tempInput.value = "44542760804";
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand("copy");
-            document.body.removeChild(tempInput);
-
-            const btn = document.getElementById('btn-copy-pix');
-            btn.innerHTML = `<i class="fa-solid fa-check"></i> Copiado!`;
-            btn.classList.replace('bg-navy-900', 'bg-emerald-600');
-
-            setTimeout(() => {
-                btn.innerHTML = `<i class="fa-regular fa-copy"></i> Copiar`;
-                btn.classList.replace('bg-emerald-600', 'bg-navy-900');
-            }, 2000);
-
-            showToast("Chave Pix copiada com sucesso!");
-        }
-
-        async function confirmPixPayment() {
-            if (!pendingProperty) return;
-            const dados = pendingProperty;
-            pendingProperty = null;
-            if (!await salvar('anuncios', dados)) {
-                pendingProperty = dados;
+            const ok = await salvar('anuncios', payload);
+            if (!ok) {
+                primeiroQuadro = snapshotPrimeiro;
                 return;
             }
-            closePixModal();
-            showToast('Anúncio recebido! Vamos conferir o pagamento antes de publicar.');
+
+            closeRegisterModal();
+            document.getElementById('property-form')?.reset();
+            mostrarQuadro(false);
+            showToast('Cadastro enviado para o Supabase!');
         }
 
         function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
+            document.getElementById('mobile-menu').classList.toggle('hidden');
         }
 
         async function handleNewsletter(e) {
@@ -1594,13 +1506,8 @@
             const toast = document.createElement('div');
             toast.className = "bg-navy-900 text-white text-xs sm:text-sm px-5 py-3 rounded-xl shadow-2xl border border-gold-500/30 flex items-center gap-3 transform translate-y-5 opacity-0 transition-all duration-300";
             toast.innerHTML = `<i class="fa-solid fa-circle-check text-gold-500 text-base"></i> ${message}`;
-            
             container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.classList.remove('translate-y-5', 'opacity-0');
-            }, 10);
-
+            setTimeout(() => toast.classList.remove('translate-y-5', 'opacity-0'), 10);
             setTimeout(() => {
                 toast.classList.add('opacity-0', 'translate-y-5');
                 setTimeout(() => toast.remove(), 300);
