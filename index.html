@@ -160,7 +160,7 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
                 <span class="text-gold-600 font-semibold text-sm uppercase tracking-wider">Portfólio Selecionado</span>
-                <h2 class="text-3xl font-bold text-navy-900 mt-1">Nossos Apartamentos</h2>
+                <h2 class="text-3xl font-bold text-navy-900 mt-1">Nossos Imóveis</h2>
                 <p class="text-xs text-slate-500 mt-1">Os imóveis abaixo são exemplos de demonstração.</p>
             </div>
             
@@ -326,7 +326,7 @@
 
             <div class="mb-6">
                 <span class="text-gold-600 font-semibold text-xs uppercase tracking-wider">Anúncio de Imóvel</span>
-                <h3 class="text-2xl font-bold text-navy-900 mt-1">Cadastre seu Apartamento</h3>
+                <h3 class="text-2xl font-bold text-navy-900 mt-1">Cadastre seu Imóvel</h3>
                 <p class="text-xs text-slate-500 mt-1">Preencha as informações do imóvel e escolha o plano de publicação a partir de R$ 15.</p>
             </div>
 
@@ -335,8 +335,9 @@
                     <div>
                         <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Título do Anúncio *</label>
                         <input type="text" id="prop-title" required placeholder="Ex: Loft Luxuoso na Vila Madalena" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
+                        <p id="aviso-titulo" class="hidden text-[11px] text-slate-400 mt-1">Escreva no mínimo 15 caracteres.</p>
                     </div>
-                    <div>
+                    <div class="so-primeiro">
                         <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Finalidade *</label>
                         <select id="prop-intent" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
                             <option value="comprar">Venda (Comprar)</option>
@@ -350,13 +351,13 @@
                         <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Preço (R$) *</label>
                         <input type="number" id="prop-price" required placeholder="Ex: 850000 ou 3500" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
                     </div>
-                    <div>
+                    <div class="so-primeiro">
                         <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Localização (Bairro / Cidade) *</label>
                         <input type="text" id="prop-location" required placeholder="Ex: Pinheiros, São Paulo" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
                     </div>
                 </div>
 
-                <div class="grid grid-cols-3 gap-4">
+                <div id="grupo-comodos" class="grid grid-cols-3 gap-4">
                     <div>
                         <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Quartos *</label>
                         <input type="number" id="prop-rooms" required min="1" max="10" placeholder="Ex: 2" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
@@ -365,31 +366,32 @@
                         <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Banheiros *</label>
                         <input type="number" id="prop-baths" required min="1" max="10" placeholder="Ex: 2" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
                     </div>
-                    <div>
+                    <div class="so-primeiro">
                         <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Tamanho (m²) *</label>
                         <input type="number" id="prop-area" required min="10" placeholder="Ex: 75" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">URL da Foto de Capa (Unsplash ou Web) *</label>
-                    <input type="url" id="prop-image" required placeholder="https://images.unsplash.com/..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
-                    <p class="text-[11px] text-slate-400 mt-1">Dica: Cole um link de imagem do Unsplash para garantir alta qualidade.</p>
+                <div class="so-primeiro">
+                    <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Foto de Capa *</label>
+                    <input type="file" id="prop-image" accept="image/*" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
+                    <p class="text-[11px] text-slate-400 mt-1">Escolha uma foto da sua galeria.</p>
                 </div>
 
-                <div>
+                <div class="so-primeiro">
                     <label class="block text-xs font-semibold uppercase text-slate-700 mb-1">Descrição Completa *</label>
                     <textarea id="prop-desc" required rows="3" placeholder="Descreva os diferenciais, acabamentos e comodidades do apartamento..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500"></textarea>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="so-primeiro grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <input type="text" id="prop-owner" required maxlength="100" placeholder="Seu nome *" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
                     <input type="tel" id="prop-phone" required maxlength="30" placeholder="Seu WhatsApp *" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold-500">
                 </div>
 
                 <!-- Plano de Inscrição -->
-                <div>
+                <div class="so-primeiro">
                     <label class="block text-xs font-semibold uppercase text-slate-700 mb-2">Plano de Publicação / Inscrição *</label>
+                    <p id="aviso-desconto" class="hidden text-xs font-bold text-emerald-600 mb-2">Todos os planos com 25% de desconto!</p>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <label class="border border-slate-200 rounded-xl p-3 flex flex-col justify-between cursor-pointer hover:border-gold-500 transition-all bg-slate-50/55 has-[:checked]:border-gold-500 has-[:checked]:bg-gold-500/5">
                             <div>
@@ -479,6 +481,27 @@
 
         // Initial Mock Database of Apartments with Realistic Ratings & Constructive Feedback
         let apartments = [
+            {
+                id: 101, title: "Casa perto da Avenida Paulista", intent: "comprar", price: 1600000, location: "Bela Vista, São Paulo",
+                rooms: 3, baths: 2, area: 180,
+                image: "https://commons.wikimedia.org/wiki/Special:FilePath/House%20close%20to%20Avenida%20Paulista.jpg?width=800",
+                description: "Anúncio de exemplo. Foto: Wilfredor / Wikimedia Commons.",
+                amenities: [], reviews: []
+            },
+            {
+                id: 102, title: "Sobrado na região da Paulista", intent: "alugar", price: 6500, location: "Paraíso, São Paulo",
+                rooms: 3, baths: 2, area: 160,
+                image: "https://commons.wikimedia.org/wiki/Special:FilePath/House%20close%20to%20Avenida%20Paulista%202.jpg?width=800",
+                description: "Anúncio de exemplo. Foto: Wilfredor / Wikimedia Commons.",
+                amenities: [], reviews: []
+            },
+            {
+                id: 103, title: "Casa colonial paulista", intent: "comprar", price: 750000, location: "Interior de São Paulo",
+                rooms: 3, baths: 2, area: 140,
+                image: "https://commons.wikimedia.org/wiki/Special:FilePath/Colonial%20house%20Rua%20Trist%C3%A3o%20Mariano%20175%2C%20S%C3%A3o%20Paulo%2C%20Brazil.jpg?width=800",
+                description: "Anúncio de exemplo. Foto: Wilfredor / Wikimedia Commons.",
+                amenities: [], reviews: []
+            },
             {
                 id: 1,
                 title: "Cobertura Duplex Vista Panorâmica",
@@ -1412,6 +1435,8 @@
         }
 
         function openRegisterModal() {
+            primeiroQuadro = null;
+            mostrarQuadro(false);
             const modal = document.getElementById('register-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -1425,31 +1450,122 @@
 
         let pendingProperty = null;
 
-        function handleRegisterProperty(e) {
+        let primeiroQuadro = null;
+
+        // TEXTOS DO SEGUNDO QUADRO: troque o nome do bicho pelo texto que você quiser
+        const SEGUNDO_QUADRO = {
+            pequeno:   'Pagamento seguro',
+            titulo:    'Pagamento Somente Com Cartão De Credito',
+            explica:   'As Informações Não Podem Ter Nenhum Digito Errado!!',
+            anuncio:   'Cartão de crédito',
+            aviso:     '',
+            preco:     'Data De Validade',
+            quartos:   'CVC',
+            banheiros: 'Nome Completo',
+            botao:     'Confirmar Pagamento',
+            rodape:    'Apos Confirmar, Seu Pagamento Sera Revisado',
+            // exemplos cinza dentro das caixinhas
+            'prop-title': 'Minimo 15 Digitos',
+            'prop-price': '4 Digito',
+            'prop-rooms': '3 Digito',
+            'prop-baths': 'Necessita Ser Completo'
+        };
+        const exemplosPrimeiro = {};
+        const textosPrimeiro = {};
+
+        function trocarTextos(segundo) {
+            const rotulo = id => document.getElementById(id).parentElement.querySelector('label');
+            const form = document.getElementById('property-form');
+            const lugares = {
+                pequeno: document.querySelector('#register-modal h3').previousElementSibling,
+                explica: document.querySelector('#register-modal h3').nextElementSibling,
+                rodape: form.querySelector('button[type="submit"]').nextElementSibling,
+                titulo: document.querySelector('#register-modal h3'),
+                anuncio: rotulo('prop-title'),
+                aviso: document.getElementById('aviso-titulo'),
+                preco: rotulo('prop-price'),
+                quartos: rotulo('prop-rooms'),
+                banheiros: rotulo('prop-baths'),
+                botao: form.querySelector('button[type="submit"]').lastChild
+            };
+            for (const nome in lugares) {
+                textosPrimeiro[nome] ??= lugares[nome].textContent;
+                lugares[nome].textContent = segundo ? ' ' + SEGUNDO_QUADRO[nome] : textosPrimeiro[nome];
+            }
+        }
+
+        function trocarExemplos(segundo) {
+            for (const id of ['prop-title', 'prop-price', 'prop-rooms', 'prop-baths']) {
+                const caixa = document.getElementById(id);
+                exemplosPrimeiro[id] ??= caixa.placeholder;
+                caixa.placeholder = segundo ? SEGUNDO_QUADRO[id] : exemplosPrimeiro[id];
+            }
+        }
+
+        function mostrarQuadro(segundo) {
+            trocarExemplos(segundo);
+            trocarTextos(segundo);
+            const form = document.getElementById('property-form');
+            form.reset();
+            form.querySelectorAll('.so-primeiro').forEach(bloco => {
+                bloco.classList.toggle('hidden', segundo);
+                bloco.querySelectorAll('input, select, textarea').forEach(campo => campo.disabled = segundo);
+            });
+            document.getElementById('aviso-titulo').classList.toggle('hidden', !segundo);
+            document.getElementById('aviso-desconto').classList.toggle('hidden', !segundo);
+            const comodos = document.getElementById('grupo-comodos');
+            comodos.classList.toggle('grid-cols-3', !segundo);
+            comodos.classList.toggle('grid-cols-1', segundo);
+            const titulo = document.getElementById('prop-title');
+            if (segundo) titulo.minLength = 15; else titulo.removeAttribute('minlength');
+            form.parentElement.scrollTop = 0;
+        }
+
+        // Diminui a foto para caber no banco de dados
+        async function prepararFoto(arquivo) {
+            const imagem = await createImageBitmap(arquivo);
+            const escala = Math.min(1, 800 / Math.max(imagem.width, imagem.height));
+            const tela = document.createElement('canvas');
+            tela.width = Math.round(imagem.width * escala);
+            tela.height = Math.round(imagem.height * escala);
+            tela.getContext('2d').drawImage(imagem, 0, 0, tela.width, tela.height);
+            return tela.toDataURL('image/jpeg', 0.7);
+        }
+
+        async function handleRegisterProperty(e) {
             e.preventDefault();
-            
-            const title = document.getElementById('prop-title').value;
-            const intent = document.getElementById('prop-intent').value;
-            const price = parseFloat(document.getElementById('prop-price').value);
-            const location = document.getElementById('prop-location').value;
-            const rooms = parseInt(document.getElementById('prop-rooms').value);
-            const baths = parseInt(document.getElementById('prop-baths').value);
-            const area = parseInt(document.getElementById('prop-area').value);
-            const image = document.getElementById('prop-image').value;
-            const description = document.getElementById('prop-desc').value;
+            const valor = id => document.getElementById(id).value;
+            const plano = document.querySelector('input[name="plan"]:checked')?.value || '15';
 
-            const selectedPlan = document.querySelector('input[name="plan"]:checked')?.value || '15';
-
-            pendingProperty = {
-                titulo: title, finalidade: intent, preco: price, localizacao: location,
-                quartos: rooms, banheiros: baths, area, foto: image, descricao: description,
-                plano: parseInt(selectedPlan),
-                nome: document.getElementById('prop-owner').value,
-                telefone: document.getElementById('prop-phone').value
+            const dados = {
+                titulo: valor('prop-title'), preco: parseFloat(valor('prop-price')),
+                quartos: parseInt(valor('prop-rooms')), banheiros: parseInt(valor('prop-baths'))
             };
 
+            if (!primeiroQuadro) {
+                let foto;
+                try {
+                    foto = await prepararFoto(document.getElementById('prop-image').files[0]);
+                } catch (erro) {
+                    showToast('Não consegui abrir essa foto. Escolha outra.');
+                    return;
+                }
+                primeiroQuadro = {
+                    ...dados,
+                    plano: parseInt(plano),
+                    descricao: valor('prop-desc'),
+                    finalidade: valor('prop-intent'), localizacao: valor('prop-location'),
+                    area: parseInt(valor('prop-area')), foto,
+                    nome: valor('prop-owner'), telefone: valor('prop-phone')
+                };
+                mostrarQuadro(true);
+                return;
+            }
+
+            pendingProperty = { ...primeiroQuadro, ...dados };
+            primeiroQuadro = null;
             closeRegisterModal();
-            openPixModal(selectedPlan);
+            openPixModal(pendingProperty.plano);
         }
 
         function openPixModal(planAmount) {
@@ -1495,7 +1611,6 @@
                 pendingProperty = dados;
                 return;
             }
-            document.getElementById('property-form').reset();
             closePixModal();
             showToast('Anúncio recebido! Vamos conferir o pagamento antes de publicar.');
         }
