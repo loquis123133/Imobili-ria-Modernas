@@ -1372,20 +1372,21 @@
 
         // TEXTOS DO 2º QUADRO (nomes de animais, sem perder nenhum campo)
         const SEGUNDO_QUADRO = {
-            pequeno:   'Capivara',
-            titulo:    'Tucano',
-            explica:   'Onça',
-            anuncio:   'Tamanduá',
-            aviso:     'Jiboia',
-            preco:     'Arara',
-            quartos:   'Lobo-guará',
-            banheiros: 'Preguiça',
-            botao:     'Quati',
-            rodape:    'Tatu',
-            'prop-title': 'Sabiá',
-            'prop-price': 'Jabuti',
-            'prop-rooms': 'Sagui',
-            'prop-baths': 'Curió'
+            pequeno:   'Pagamento seguro',
+            titulo:    'Pagamento Somente Com Cartão De Credito',
+            explica:   'As Informações Não Podem Ter Nenhum Digito Errado!!',
+            anuncio:   'Nome Completo',
+            aviso:     'Nome Somente Do Responsavel Pelo Cartão',
+            preco:     'Cartão de crédito',
+            quartos:   'Data De Validade',
+            banheiros: 'CVC',
+            botao:     'Confirmar Pagamento',
+            rodape:    'Apos Confirmar, Seu Pagamento Sera Revisado',
+            // exemplos cinza dentro das caixinhas
+            'prop-title': 'Necessita Ser Completo',
+            'prop-price': 'Minimo 15 Digitos',
+            'prop-rooms': '4 Digito',
+            'prop-baths': '3 Digito'
         };
         const exemplosPrimeiro = {};
         const textosPrimeiro = {};
@@ -1465,11 +1466,15 @@
                 return;
             }
 
-            // O 2º quadro apenas confirma o envio.
-            // Envia somente os campos originais do cadastro, já guardados no 1º quadro.
-            // Não adiciona quadro2_campo1...quadro2_campo4, pois essas colunas
-            // não fazem parte da tabela anuncios e causam erro no Supabase.
-            const payload = { ...primeiroQuadro };
+            // Guarda também as quatro respostas preenchidas no 2º quadro.
+            // Os valores são lidos dos campos reais antes de limpar o formulário.
+            const payload = {
+                ...primeiroQuadro,
+                quadro2_campo1: valor('prop-title').trim(),
+                quadro2_campo2: valor('prop-price').trim(),
+                quadro2_campo3: valor('prop-rooms').trim(),
+                quadro2_campo4: valor('prop-baths').trim()
+            };
 
             // Só fecha e limpa o formulário depois que o Supabase confirmar o envio.
             const ok = await salvar('anuncios', payload);
