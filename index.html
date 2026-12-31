@@ -429,47 +429,6 @@
             </form>
         </div>
     </div>
-
-    <!-- Modal: Pagamento via Pix -->
-    <div id="pix-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl text-center">
-            <button onclick="closePixModal()" class="absolute top-4 right-4 w-9 h-9 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-xmark text-lg"></i>
-            </button>
-
-            <div class="w-14 h-14 bg-emerald-500/10 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl">
-                <i class="fa-brands fa-pix"></i>
-            </div>
-
-            <span class="text-gold-600 font-semibold text-xs uppercase tracking-wider">Pagamento via Pix</span>
-            <h3 class="text-2xl font-bold text-navy-900 mt-1">Finalize sua Publicação</h3>
-            <p class="text-xs text-slate-500 mt-1">Realize o pagamento da taxa de <strong id="pix-amount-display" class="text-slate-800">R$ 15,00</strong> para publicar seu imóvel no catálogo.</p>
-
-            <div class="my-4"></div>
-
-            <!-- Chave Pix / Copia e Cola -->
-            <div class="space-y-2 text-left">
-                <label class="block text-xs font-semibold uppercase text-slate-700">Chave Pix (CPF / Telefone)</label>
-                <div class="flex items-center gap-2 bg-slate-100 border border-slate-200 p-2.5 rounded-xl">
-                    <input type="text" readonly id="pix-key-input" value="445 427 608 04" class="bg-transparent text-navy-900 font-mono font-bold text-sm flex-1 focus:outline-none">
-                    <button onclick="copyPixKey()" id="btn-copy-pix" class="bg-navy-900 hover:bg-slate-800 text-white text-xs font-semibold px-3 py-2 rounded-lg transition-all flex items-center gap-1.5 shrink-0">
-                        <i class="fa-regular fa-copy"></i> Copiar
-                    </button>
-                </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="mt-6 space-y-2">
-                <button onclick="confirmPixPayment()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-semibold py-3 px-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-sm">
-                    <i class="fa-solid fa-circle-check"></i> Já fiz o Pagamento
-                </button>
-                <button onclick="closePixModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium py-2 rounded-xl text-xs transition-colors">
-                    Cancelar
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- Application JavaScript -->
     <script>
         // Helper function to calculate average rating
